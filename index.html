@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grimório & Central Pessoal</title>
+  <title>Central Pessoal — Organização & Planejamento</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
@@ -19,8 +18,8 @@
         extend: {
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            dnd: ['"Cinzel"', 'serif'],
-            lore: ['"Cormorant Garamond"', 'serif'],
+            display: ['"Cinzel"', 'serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           }
         }
@@ -31,183 +30,121 @@
   <style>
     :root {
       --bg-base: #0b0a09;
-      --gold-primary: #d4af37;
-      --gold-light: #f0d78c;
-      --gold-dim: rgba(212, 175, 55, 0.28);
-      --crimson: #8f1d21;
     }
 
     body {
       background-color: var(--bg-base);
-      color: #ede6d6;
-      transition: background-color 0.5s ease;
+      color: #ede7dc;
+      transition: background-color 0.45s ease;
       overflow-x: hidden;
     }
 
-    /* Scrollbar refinada */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #0e0c0a; }
-    ::-webkit-scrollbar-thumb { background: #3d3324; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #6b5638; }
+    ::-webkit-scrollbar-thumb { background: #3b3226; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #5e4e39; }
 
     .tab-content { display: none; }
     .tab-content.active {
       display: block;
-      animation: tomeReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: smoothReveal 0.32s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    @keyframes tomeReveal {
+    @keyframes smoothReveal {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ==================== ORNAMENTOS & ESTILO GRIMÓRIO D&D ==================== */
-    .tome-panel {
+    /* ==================== ESTÉTICA OBSIDIANA & OURO ANTIGO (Abas 1 a 4) ==================== */
+    .gold-panel {
       position: relative;
-      background: linear-gradient(160deg, rgba(24, 20, 16, 0.94), rgba(13, 11, 9, 0.97));
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(240, 215, 140, 0.08);
+      background: linear-gradient(155deg, rgba(23, 19, 15, 0.94), rgba(13, 11, 9, 0.98));
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      box-shadow: 0 16px 38px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(240, 215, 140, 0.07);
+      transition: border-color 0.25s ease, transform 0.2s ease;
     }
-    .tome-panel:hover {
-      border-color: rgba(212, 175, 55, 0.45);
+    .gold-panel:hover {
+      border-color: rgba(212, 175, 55, 0.44);
     }
 
-    /* Cantoneiras Ornamentadas (Estilo Lojinha da Beshaba) */
-    .filigree-box {
-      position: relative;
+    .gold-subcard {
+      background: rgba(14, 12, 10, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .filigree-corner {
+    .gold-subcard:hover {
+      border-color: rgba(212, 175, 55, 0.38);
+    }
+
+    .corner-accent {
       position: absolute;
-      width: 18px;
-      height: 18px;
+      width: 14px;
+      height: 14px;
       pointer-events: none;
       color: #c89d3c;
-      opacity: 0.85;
+      opacity: 0.75;
     }
-    .filigree-tl { top: 4px; left: 4px; }
-    .filigree-tr { top: 4px; right: 4px; transform: scaleX(-1); }
-    .filigree-bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
-    .filigree-br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+    .c-tl { top: 5px; left: 5px; }
+    .c-tr { top: 5px; right: 5px; transform: scaleX(-1); }
+    .c-bl { bottom: 5px; left: 5px; transform: scaleY(-1); }
+    .c-br { bottom: 5px; right: 5px; transform: scale(-1, -1); }
 
-    /* Folha de Pergaminho Aberto (Estilo Episódios / Castelo nas Nuvens) */
-    .parchment-page {
-      background:
-        radial-gradient(ellipse at top left, rgba(186, 155, 102, 0.25), transparent 60%),
-        radial-gradient(ellipse at bottom right, rgba(168, 134, 78, 0.28), transparent 60%),
-        linear-gradient(to right, #d7c7a7 0%, #eae0c9 4%, #efe6d2 50%, #e6dac0 96%, #cbb894 100%);
-      color: #261d13;
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.85),
-        inset 0 0 35px rgba(120, 88, 42, 0.28);
-      border: 1px solid #b59b6d;
-    }
-    .parchment-spine {
-      background: linear-gradient(to right, rgba(65, 45, 20, 0.22), rgba(65, 45, 20, 0.03) 45%, rgba(255, 255, 255, 0.25) 55%, rgba(65, 45, 20, 0.18));
-    }
-    .drop-cap {
-      float: left;
-      font-family: 'Cinzel', serif;
-      font-weight: 900;
-      font-size: 2.3rem;
-      line-height: 1;
-      padding: 0.35rem 0.65rem;
-      margin-right: 0.65rem;
-      margin-top: 0.15rem;
-      background: linear-gradient(135deg, #8f1d21, #5c1013);
-      color: #f4df9e;
-      border: 2px solid #c89d3c;
-      border-radius: 4px;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
-    }
-
-    /* Medalhão Romano */
-    .roman-medallion {
-      background: radial-gradient(circle at 30% 30%, #3a2e1d, #19140e);
-      border: 1.5px solid #c89d3c;
-      color: #f0d78c;
-      box-shadow: 0 0 12px rgba(212, 175, 55, 0.2);
-    }
-    .roman-medallion.active {
-      background: radial-gradient(circle at 30% 30%, #f0d78c, #b88628);
-      color: #14100b;
-      border-color: #fff2c2;
-      box-shadow: 0 0 18px rgba(240, 215, 140, 0.55);
-    }
-
-    /* ==================== ESTILOS MODERNOS DAS OUTRAS ABAS ==================== */
+    /* ==================== ESTÉTICA MODERNA DISTINTA (Financeiro, Receitas, Estudos) ==================== */
     .modern-panel {
       background: rgba(16, 19, 28, 0.82);
       border: 1px solid rgba(255, 255, 255, 0.08);
       box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.65);
       backdrop-filter: blur(16px);
+      transition: border-color 0.25s ease;
+    }
+    .modern-panel:hover {
+      border-color: rgba(255, 255, 255, 0.15);
     }
 
-    /* Grade Técnica para Aba Estudos (Engenharia) */
-    .blueprint-bg {
+    .blueprint-grid {
       background-image:
         linear-gradient(to right, rgba(34, 211, 238, 0.04) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
       background-size: 28px 28px;
     }
-
-    /* Flutuação de XP */
-    @keyframes xpFloat {
-      0% { opacity: 1; transform: translateY(0) scale(0.95); }
-      50% { opacity: 1; transform: translateY(-26px) scale(1.08); }
-      100% { opacity: 0; transform: translateY(-48px) scale(1); }
-    }
-    .xp-toast {
-      position: fixed;
-      pointer-events: none;
-      z-index: 100;
-      animation: xpFloat 1.4s ease-out forwards;
-    }
-
-    @keyframes diceSpin {
-      0% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(180deg) scale(1.25); }
-      100% { transform: rotate(360deg) scale(1); }
-    }
-    .dice-rolling { animation: diceSpin 0.45s ease-in-out; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased relative selection:bg-amber-500/30 selection:text-amber-200">
 
-  <!-- Fundo Atmosférico (Nebulosa Dourada & Carmesim / Partículas) -->
-  <canvas id="ambient-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-70"></canvas>
-  <div id="ambient-glow-1" class="fixed -top-40 left-1/4 w-[520px] h-[520px] rounded-full blur-[130px] pointer-events-none z-0 transition-all duration-700 bg-amber-700/12"></div>
-  <div id="ambient-glow-2" class="fixed bottom-0 right-1/5 w-[480px] h-[480px] rounded-full blur-[130px] pointer-events-none z-0 transition-all duration-700 bg-red-900/15"></div>
+  <!-- Partículas sutis no fundo -->
+  <canvas id="ambient-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
+  <div id="ambient-glow-1" class="fixed -top-40 left-1/4 w-[500px] h-[500px] rounded-full blur-[130px] pointer-events-none z-0 transition-all duration-700 bg-amber-700/10"></div>
+  <div id="ambient-glow-2" class="fixed bottom-0 right-1/5 w-[460px] h-[460px] rounded-full blur-[130px] pointer-events-none z-0 transition-all duration-700 bg-stone-700/15"></div>
 
-  <!-- ==================== BARRA SUPERIOR ESTILO CAMPANHA ==================== -->
+  <!-- ==================== CABEÇALHO SUPERIOR ==================== -->
   <header id="main-header" class="sticky top-0 z-30 border-b border-amber-500/20 bg-[#0d0b09]/90 backdrop-blur-xl transition-colors duration-500">
-    <!-- Linha 1: Botão Flutuante Anotações (Esq) + Título/Menu Central + Crachá Usuário & D20 (Dir) -->
-    <div class="max-w-7xl mx-auto px-4 pt-3 pb-2 flex flex-wrap items-center justify-between gap-3">
-      <!-- Botão Anotações Rápidas (igual ao canto superior esquerdo do print) -->
+    <div class="max-w-7xl mx-auto px-4 pt-3 pb-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Esquerda: Botão Anotações + Status de Sincronização -->
       <div class="flex items-center gap-2">
-        <button onclick="toggleNotesDrawer()" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#181410] hover:bg-[#231d16] text-amber-200/90 border border-amber-500/30 text-xs font-dnd tracking-wider transition shadow">
-          <i data-lucide="feather" class="w-3.5 h-3.5 text-amber-400"></i>
-          <span>ANOTAÇÕES</span>
+        <button onclick="toggleNotesDrawer()" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#17130f] hover:bg-[#221c16] text-amber-200/90 border border-amber-500/30 text-xs font-display tracking-wider uppercase transition">
+          <i data-lucide="notebook-pen" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span>Anotações</span>
         </button>
 
-        <button onclick="rollD20()" title="Rolar dado D20" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#181410] hover:bg-[#231d16] text-amber-300 border border-amber-500/25 text-xs font-mono transition">
-          <i id="d20-icon" data-lucide="hexagon" class="w-3.5 h-3.5 text-amber-400"></i>
-          <span>D20: <strong id="d20-result">20</strong></span>
+        <button onclick="openProfileAndSyncModal()" id="sync-status-btn" title="Configurar sincronização na nuvem e compartilhamento" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#17130f] hover:bg-[#221c16] text-stone-300 border border-stone-800 text-xs transition">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="sync-label" class="font-mono text-[11px]">Local</span>
         </button>
       </div>
 
-      <!-- Navegação Horizontal Limpa com Ícones -->
+      <!-- Centro: Abas de Navegação -->
       <nav class="order-3 lg:order-2 w-full lg:w-auto overflow-x-auto">
-        <div class="flex items-center justify-start lg:justify-center space-x-1 sm:space-x-2 py-1 min-w-max" id="nav-tabs">
-          <button data-tab="diario" data-mode="dnd" class="nav-btn active flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-dnd tracking-wider uppercase text-amber-300 bg-amber-500/15 border border-amber-500/40 transition">
-            <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Quests Diárias
+        <div class="flex items-center justify-start lg:justify-center space-x-1 sm:space-x-1.5 py-1 min-w-max" id="nav-tabs">
+          <button data-tab="diario" data-mode="gold" class="nav-btn active flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-display tracking-wider uppercase text-amber-300 bg-amber-500/15 border border-amber-500/40 transition">
+            <i data-lucide="check-square" class="w-3.5 h-3.5"></i> Tarefas Diárias
           </button>
-          <button data-tab="pendentes" data-mode="dnd" class="nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-dnd tracking-wider uppercase text-stone-400 hover:text-amber-200 border border-transparent transition">
-            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Jornada & Pendências
+          <button data-tab="pendentes" data-mode="gold" class="nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-display tracking-wider uppercase text-stone-400 hover:text-amber-200 border border-transparent transition">
+            <i data-lucide="list-todo" class="w-3.5 h-3.5"></i> Não Concluídas
           </button>
-          <button data-tab="saude" data-mode="dnd" class="nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-dnd tracking-wider uppercase text-stone-400 hover:text-amber-200 border border-transparent transition">
+          <button data-tab="saude" data-mode="gold" class="nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-display tracking-wider uppercase text-stone-400 hover:text-amber-200 border border-transparent transition">
             <i data-lucide="heart-pulse" class="w-3.5 h-3.5"></i> Saúde
           </button>
-          <button data-tab="lazer" data-mode="dnd" class="nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-dnd tracking-wider uppercase text-stone-400 hover:text-amber-200 border border-transparent transition">
-            <i data-lucide="beer" class="w-3.5 h-3.5"></i> Taverna
+          <button data-tab="lazer" data-mode="gold" class="nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-display tracking-wider uppercase text-stone-400 hover:text-amber-200 border border-transparent transition">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Lazer
           </button>
 
           <span class="text-stone-700 px-1">|</span>
@@ -216,7 +153,7 @@
             <i data-lucide="wallet" class="w-3.5 h-3.5"></i> Financeiro
           </button>
           <button data-tab="receitas" data-mode="recipes" class="nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide uppercase text-stone-400 hover:text-orange-300 border border-transparent transition">
-            <i data-lucide="flame" class="w-3.5 h-3.5"></i> Receitas & Mercado
+            <i data-lucide="utensils" class="w-3.5 h-3.5"></i> Receitas & Mercado
           </button>
           <button data-tab="estudos" data-mode="studies" class="nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide uppercase text-stone-400 hover:text-cyan-300 border border-transparent transition">
             <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Estudos & PDFs
@@ -224,18 +161,20 @@
         </div>
       </nav>
 
-      <!-- Crachá do Personagem + Backup (Canto Superior Direito) -->
+      <!-- Direita: Backup + Perfil de Usuário & Compartilhamento -->
       <div class="order-2 lg:order-3 flex items-center gap-2">
-        <button onclick="exportBackup()" title="Exportar Backup JSON" class="p-1.5 rounded-lg bg-[#181410] hover:bg-[#231d16] text-stone-300 border border-stone-800 transition">
+        <button onclick="exportBackup()" title="Exportar Backup (.json)" class="p-1.5 rounded-lg bg-[#17130f] hover:bg-[#221c16] text-stone-300 border border-stone-800 transition">
           <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-400"></i>
         </button>
-        <label title="Importar Backup JSON" class="p-1.5 rounded-lg bg-[#181410] hover:bg-[#231d16] text-stone-300 border border-stone-800 transition cursor-pointer">
+        <label title="Restaurar Backup (.json)" class="p-1.5 rounded-lg bg-[#17130f] hover:bg-[#221c16] text-stone-300 border border-stone-800 transition cursor-pointer">
           <i data-lucide="upload" class="w-3.5 h-3.5 text-sky-400"></i>
           <input type="file" accept=".json" onchange="importBackup(event)" class="hidden" />
         </label>
-        <button onclick="editHeroProfile()" title="Editar Ficha" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#181410] hover:bg-[#231d16] text-amber-200 border border-amber-500/35 text-xs font-dnd tracking-widest uppercase transition">
-          <span id="top-hero-name">ÁTHYLA</span>
-          <span id="top-hero-lvl" class="text-[10px] bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded font-mono">NV 1</span>
+
+        <button onclick="openProfileAndSyncModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#17130f] hover:bg-[#221c16] text-amber-200 border border-amber-500/35 text-xs font-display tracking-wider uppercase transition">
+          <span id="user-avatar-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <span id="top-user-name">Áthyla</span>
+          <i data-lucide="users" class="w-3.5 h-3.5 text-amber-400/80"></i>
         </button>
       </div>
     </div>
@@ -244,231 +183,222 @@
   <!-- Conteúdo Principal -->
   <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
 
-    <!-- ==================== BARRA DE PESQUISA GLOBAL + PAINEL DE PROGRESSO (ESTILO LOJINHA DA BESHABA) ==================== -->
-    <div id="dnd-top-banner" class="space-y-5">
-      <!-- Barra de Pesquisa Estilo Tomo -->
-      <div class="max-w-xl">
-        <div class="relative flex items-center">
-          <i data-lucide="search" class="w-4 h-4 text-amber-500/70 absolute left-3.5"></i>
-          <input id="global-search" oninput="handleGlobalSearch()" type="text" placeholder="Pesquisar quest, pendência, receita, matéria ou gasto..." class="w-full bg-[#14110d]/95 border border-amber-500/25 focus:border-amber-400/70 rounded-xl pl-10 pr-4 py-2 text-sm font-lore italic text-amber-100 placeholder:text-stone-500 focus:outline-none shadow-inner" />
+    <!-- ==================== BARRA DE PESQUISA + PAINEL DE VISÃO GERAL ==================== -->
+    <div id="gold-overview-banner" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Pesquisa Rápida -->
+        <div class="w-full max-w-md relative">
+          <i data-lucide="search" class="w-4 h-4 text-amber-500/70 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="global-search" oninput="handleGlobalSearch()" type="text" placeholder="Pesquisar tarefa, pendência, receita, matéria ou gasto..." class="w-full bg-[#14110d] border border-amber-500/25 focus:border-amber-400/70 rounded-xl pl-10 pr-4 py-2 text-sm font-serif italic text-amber-100 placeholder:text-stone-500 focus:outline-none" />
+          <div id="global-search-results" class="hidden absolute left-0 right-0 mt-1.5 z-40 gold-panel rounded-xl p-3 space-y-1 text-xs shadow-2xl"></div>
         </div>
-        <div id="global-search-results" class="hidden mt-2 tome-panel rounded-xl p-3 space-y-1.5 text-xs"></div>
+
+        <!-- Botão de Compartilhar Espaço -->
+        <button onclick="openProfileAndSyncModal()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#17130f] hover:bg-[#221c16] text-amber-200 border border-amber-500/30 text-xs font-display tracking-wider transition">
+          <i data-lucide="share-2" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span>Perfil & Compartilhar</span>
+        </button>
       </div>
 
-      <!-- Painel Principal com Cantoneiras Filigranadas (Inspirado na Lojinha da Beshaba) -->
-      <div class="tome-panel filigree-box rounded-xl p-5">
-        <svg class="filigree-corner filigree-tl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V4a2 2 0 0 1 2-2h8M2 7h5v5M7 2v5"/></svg>
-        <svg class="filigree-corner filigree-tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V4a2 2 0 0 1 2-2h8M2 7h5v5M7 2v5"/></svg>
-        <svg class="filigree-corner filigree-bl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V4a2 2 0 0 1 2-2h8M2 7h5v5M7 2v5"/></svg>
-        <svg class="filigree-corner filigree-br" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V4a2 2 0 0 1 2-2h8M2 7h5v5M7 2v5"/></svg>
+      <!-- Painel Resumo com Cantoneiras Ornamentadas -->
+      <div class="gold-panel rounded-xl p-5">
+        <svg class="corner-accent c-tl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V4a2 2 0 0 1 2-2h8M2 7h5v5M7 2v5"/></svg>
+        <svg class="corner-accent c-tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V4a2 2 0 0 1 2-2h8M2 7h5v5M7 2v5"/></svg>
+        <svg class="corner-accent c-bl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V4a2 2 0 0 1 2-2h8M2 7h5v5M7 2v5"/></svg>
+        <svg class="corner-accent c-br" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V4a2 2 0 0 1 2-2h8M2 7h5v5M7 2v5"/></svg>
 
-        <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 id="hud-hero-title" onclick="editHeroProfile()" class="font-dnd font-bold text-lg sm:text-xl tracking-wider text-amber-300 uppercase cursor-pointer hover:text-amber-200">
-              CRÔNICAS DE ÁTHYLA • ARTÍFICE DE BATALHA
-            </h2>
-            <p id="current-date" class="font-lore italic text-sm text-stone-400 capitalize mt-0.5"></p>
+            <h1 id="welcome-title" class="font-display font-bold text-lg sm:text-xl tracking-wider text-amber-300 uppercase">
+              Central Pessoal • Áthyla
+            </h1>
+            <p id="current-date" class="font-serif italic text-sm text-stone-400 capitalize mt-0.5"></p>
           </div>
-          <div class="text-right font-dnd">
-            <span id="hero-xp-big" class="text-2xl sm:text-3xl font-bold text-amber-200">0</span>
-            <span id="hero-xp-max" class="text-sm text-stone-500"> / 100 XP</span>
+
+          <!-- Indicadores Rápidos -->
+          <div class="flex flex-wrap items-center gap-2.5 text-xs">
+            <div class="px-3.5 py-2 rounded-lg bg-[#0e0c0a] border border-amber-500/25">
+              <span class="text-stone-400 font-serif italic block">Tarefas de Hoje</span>
+              <strong id="hud-daily" class="font-mono text-sm text-amber-300">0 / 0</strong>
+            </div>
+            <div class="px-3.5 py-2 rounded-lg bg-[#0e0c0a] border border-amber-500/25">
+              <span class="text-stone-400 font-serif italic block">Saldo Atual</span>
+              <strong id="hud-balance" class="font-mono text-sm text-emerald-400">R$ 0,00</strong>
+            </div>
+            <div class="px-3.5 py-2 rounded-lg bg-[#0e0c0a] border border-amber-500/25">
+              <span class="text-stone-400 font-serif italic block">Não Concluídas</span>
+              <strong id="hud-pending" class="font-mono text-sm text-rose-300">0</strong>
+            </div>
+            <div class="px-3.5 py-2 rounded-lg bg-[#0e0c0a] border border-amber-500/25">
+              <span class="text-stone-400 font-serif italic block">Estudos Pendentes</span>
+              <strong id="hud-study" class="font-mono text-sm text-sky-300">0</strong>
+            </div>
           </div>
         </div>
 
-        <!-- Barra de Progresso Dourada/Carmesim -->
-        <div class="w-full h-2.5 bg-[#090807] rounded-full overflow-hidden border border-amber-500/25 my-3.5 p-0.5">
-          <div id="hero-xp-bar" class="h-full rounded-full bg-gradient-to-r from-[#8f1d21] via-[#c89d3c] to-[#f0d78c] transition-all duration-500" style="width: 0%"></div>
-        </div>
-
-        <!-- Pílulas de Resumo Rápido (como os botões de compra na Lojinha da Beshaba) -->
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="font-lore italic text-stone-400 mr-1">Estado atual:</span>
-            <span class="px-3 py-1 rounded-full bg-[#1d1812] border border-amber-500/30 text-amber-200 font-lore text-sm">
-              Quests Hoje: <strong id="hud-quests" class="font-mono text-xs text-amber-400">0/0</strong>
-            </span>
-            <span class="px-3 py-1 rounded-full bg-[#1d1812] border border-amber-500/30 text-amber-200 font-lore text-sm">
-              Tesouro: <strong id="hud-gold" class="font-mono text-xs text-emerald-400">R$ 0,00</strong>
-            </span>
-            <span class="px-3 py-1 rounded-full bg-[#1d1812] border border-amber-500/30 text-amber-200 font-lore text-sm">
-              Pendências na Jornada: <strong id="hud-pending" class="font-mono text-xs text-rose-400">0</strong>
-            </span>
+        <!-- Barra de Progresso do Dia -->
+        <div class="mt-4 space-y-1">
+          <div class="flex justify-between text-[11px] font-mono text-stone-400">
+            <span>Progresso das tarefas de hoje</span>
+            <span id="daily-progress-pct" class="text-amber-300">0%</span>
           </div>
-
-          <button onclick="editHeroProfile()" class="px-3.5 py-1.5 rounded-lg bg-[#1f1a14] hover:bg-[#2a231a] text-amber-200 border border-amber-500/35 text-xs font-dnd tracking-wider transition">
-            Editar Ficha
-          </button>
+          <div class="w-full h-2 bg-[#090807] rounded-full overflow-hidden border border-amber-500/20">
+            <div id="daily-progress-bar" class="h-full bg-gradient-to-r from-amber-700 via-amber-500 to-amber-300 transition-all duration-500" style="width: 0%"></div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- ==================== 1. QUESTS DIÁRIAS (LIVRO ABERTO DE PERGAMINHO — INSPIRADO NA IMAGEM 2) ==================== -->
+    <!-- ==================== 1. TAREFAS DIÁRIAS ==================== -->
     <section id="tab-diario" class="tab-content active space-y-6">
-      <!-- Cabeçalho de Seção com Divisor Ornamental -->
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 class="font-dnd text-2xl font-bold tracking-wider text-amber-300 uppercase">Quests Diárias</h2>
-          <div class="flex items-center gap-2 my-1 text-amber-500/70">
+          <h2 class="font-display text-2xl font-bold tracking-wider text-amber-300 uppercase">Tarefas Diárias</h2>
+          <div class="flex items-center gap-2 my-1 text-amber-500/60">
             <span class="h-px w-8 bg-amber-500/50"></span>
             <span class="text-[10px]">◆</span>
             <span class="h-px w-16 bg-amber-500/30"></span>
           </div>
-          <p class="font-lore italic text-base text-stone-400">O que precisa ser cumprido hoje, capítulo por capítulo. Selecione uma quest no índice ou crie novas missões.</p>
+          <p class="font-serif italic text-base text-stone-400">Organize sua rotina por período, adicione descrições detalhadas e divida em subtarefas.</p>
         </div>
 
         <div class="flex items-center gap-2">
-          <button onclick="toggleNewQuestForm()" class="px-4 py-2 rounded-lg bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-stone-950 font-dnd font-bold text-xs tracking-wider uppercase shadow-lg shadow-amber-500/15 transition">
-            + Nova Quest
-          </button>
-          <button onclick="resetDailyTasks()" class="px-3.5 py-2 rounded-lg bg-[#181410] hover:bg-[#241e17] text-amber-200 border border-amber-500/30 text-xs font-dnd tracking-wider transition">
-            Novo Dia
+          <select id="daily-filter-period" onchange="renderDaily()" class="bg-[#14110d] border border-amber-500/30 rounded-lg px-3 py-2 text-xs text-amber-100">
+            <option value="all">Todos os períodos</option>
+            <option value="Manhã">Manhã</option>
+            <option value="Tarde">Tarde</option>
+            <option value="Noite">Noite</option>
+            <option value="Qualquer horário">Qualquer horário</option>
+          </select>
+          <button onclick="resetDailyTasks()" class="px-3.5 py-2 rounded-lg bg-[#17130f] hover:bg-[#221c16] text-amber-200 border border-amber-500/30 text-xs font-display tracking-wider transition">
+            Desmarcar Todas
           </button>
         </div>
       </div>
 
-      <!-- Formulário Expansível de Nova Quest -->
-      <form id="new-quest-form" onsubmit="addDailyTask(event)" class="tome-panel rounded-xl p-4 space-y-3">
+      <!-- Formulário Nova Tarefa Diária -->
+      <form onsubmit="addDailyTask(event)" class="gold-panel rounded-xl p-4 sm:p-5 space-y-3">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-          <input id="daily-title" type="text" required placeholder="Título do Capítulo / Quest (ex: Treino de Força, Revisar Mecanismos...)" class="md:col-span-6 bg-[#0d0b09] border border-amber-500/25 rounded-lg px-3.5 py-2 text-sm text-amber-100 focus:border-amber-400 focus:outline-none" />
-          <select id="daily-period" class="md:col-span-3 bg-[#0d0b09] border border-amber-500/25 rounded-lg px-3 py-2 text-sm text-amber-100">
-            <option value="Alvorada (Manhã)">Alvorada (Manhã)</option>
-            <option value="Sol Alto (Tarde)">Sol Alto (Tarde)</option>
-            <option value="Crepúsculo (Noite)">Crepúsculo (Noite)</option>
-            <option value="Turno Livre">Turno Livre</option>
+          <input id="daily-title" type="text" required placeholder="Nome da tarefa (ex: Treinar na academia, Estudar Mecanismos...)" class="md:col-span-6 bg-[#0d0b09] border border-amber-500/25 rounded-lg px-3.5 py-2.5 text-sm text-amber-50 focus:border-amber-400 focus:outline-none" />
+          <select id="daily-period" class="md:col-span-3 bg-[#0d0b09] border border-amber-500/25 rounded-lg px-3 py-2.5 text-sm text-amber-50">
+            <option value="Manhã">Manhã</option>
+            <option value="Tarde">Tarde</option>
+            <option value="Noite">Noite</option>
+            <option value="Qualquer horário">Qualquer horário</option>
           </select>
-          <input id="daily-time" type="time" class="md:col-span-2 bg-[#0d0b09] border border-amber-500/25 rounded-lg px-3 py-2 text-sm text-amber-100" />
-          <button type="submit" class="md:col-span-1 bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold rounded-lg py-2 text-sm flex items-center justify-center">
+          <input id="daily-time" type="time" class="md:col-span-2 bg-[#0d0b09] border border-amber-500/25 rounded-lg px-3 py-2.5 text-sm text-amber-50" />
+          <button type="submit" class="md:col-span-1 bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-stone-950 font-bold rounded-lg py-2.5 text-sm flex items-center justify-center shadow transition">
             <i data-lucide="plus" class="w-5 h-5"></i>
           </button>
         </div>
-        <textarea id="daily-desc" rows="2" placeholder="Relato / descrição detalhada da quest..." class="w-full bg-[#0d0b09] border border-amber-500/25 rounded-lg px-3.5 py-2 text-xs text-stone-200 focus:border-amber-400 focus:outline-none"></textarea>
+        <textarea id="daily-desc" rows="2" placeholder="Descrição detalhada da tarefa (opcional)..." class="w-full bg-[#0d0b09] border border-amber-500/25 rounded-lg px-3.5 py-2 text-xs text-stone-200 focus:border-amber-400 focus:outline-none"></textarea>
       </form>
 
-      <!-- Layout de Livro Aberto: Índice Romano à Esquerda + Folha de Pergaminho Dupla à Direita -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Índice Lateral com Medalhões Romanos (I, II, III...) -->
-        <div id="daily-roman-index" class="lg:col-span-4 space-y-2.5"></div>
-
-        <!-- Livro Aberto em Pergaminho -->
-        <div id="daily-parchment-book" class="lg:col-span-8 parchment-page rounded-xl overflow-hidden relative">
-          <div class="hidden md:block parchment-spine absolute inset-y-0 left-1/2 -translate-x-1/2 w-8 pointer-events-none z-10"></div>
-          <div id="daily-book-content" class="p-6 sm:p-8 relative z-0"></div>
-        </div>
-      </div>
+      <!-- Lista de Tarefas Diárias com Descrição + Subtarefas -->
+      <div id="daily-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- ==================== 2. JORNADA & NÃO CONCLUÍDAS (LINHA DO TEMPO VERTICAL — INSPIRADO NA IMAGEM 3) ==================== -->
+    <!-- ==================== 2. ATIVIDADES NÃO CONCLUÍDAS ==================== -->
     <section id="tab-pendentes" class="tab-content space-y-6">
-      <div class="text-center max-w-2xl mx-auto space-y-1">
-        <h2 class="font-dnd text-2xl sm:text-3xl font-bold tracking-wider text-amber-300 uppercase">A Jornada Até Aqui</h2>
-        <div class="flex items-center justify-center gap-2 text-amber-500/70">
-          <span class="h-px w-10 bg-amber-500/40"></span>
-          <span class="text-[10px]">◆</span>
-          <span class="h-px w-10 bg-amber-500/40"></span>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display text-2xl font-bold tracking-wider text-amber-300 uppercase">Atividades Não Concluídas</h2>
+          <div class="flex items-center gap-2 my-1 text-amber-500/60">
+            <span class="h-px w-8 bg-amber-500/50"></span>
+            <span class="text-[10px]">◆</span>
+            <span class="h-px w-16 bg-amber-500/30"></span>
+          </div>
+          <p class="font-serif italic text-base text-stone-400">Pendências detalhadas, compras para casa e reparos com etapas internas.</p>
         </div>
-        <p class="font-lore italic text-base text-stone-400">
-          Missões não concluídas, compras para o apartamento e reparos pendentes. Concluir cada marco rende +50 XP.
-        </p>
+
+        <select id="pending-filter" onchange="renderPending()" class="bg-[#14110d] border border-amber-500/30 rounded-lg px-3 py-2 text-xs text-amber-100">
+          <option value="all">Todas</option>
+          <option value="open">Apenas em aberto</option>
+          <option value="done">Concluídas</option>
+        </select>
       </div>
 
-      <!-- Formulário para Nova Parada / Pendência -->
-      <form onsubmit="addPending(event)" class="tome-panel filigree-box rounded-xl p-5 max-w-4xl mx-auto space-y-3">
-        <svg class="filigree-corner filigree-tl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V4a2 2 0 0 1 2-2h8M2 7h5v5M7 2v5"/></svg>
-        <svg class="filigree-corner filigree-tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V4a2 2 0 0 1 2-2h8M2 7h5v5M7 2v5"/></svg>
-
+      <form onsubmit="addPending(event)" class="gold-panel rounded-xl p-5 space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-          <input id="pen-title" type="text" required placeholder="Título da Missão (ex: Comprar o espelho do banheiro e arrumar ele)" class="sm:col-span-7 bg-[#0d0b09] border border-amber-500/25 rounded-lg px-3.5 py-2 text-sm text-amber-100 focus:border-amber-400 focus:outline-none" />
-          <select id="pen-priority" class="sm:col-span-3 bg-[#0d0b09] border border-amber-500/25 rounded-lg px-3 py-2 text-sm text-amber-100">
-            <option value="Alta">Rank S • Urgente</option>
-            <option value="Média" selected>Rank A • Importante</option>
-            <option value="Baixa">Rank B • Secundária</option>
+          <input id="pen-title" type="text" required placeholder="Título (ex: Comprar o espelho do banheiro e arrumar ele)" class="sm:col-span-7 bg-[#0d0b09] border border-amber-500/25 rounded-lg px-3.5 py-2.5 text-sm text-amber-50 focus:border-amber-400 focus:outline-none" />
+          <select id="pen-priority" class="sm:col-span-3 bg-[#0d0b09] border border-amber-500/25 rounded-lg px-3 py-2.5 text-sm text-amber-50">
+            <option value="Alta">Prioridade Alta</option>
+            <option value="Média" selected>Prioridade Média</option>
+            <option value="Baixa">Prioridade Baixa</option>
           </select>
-          <input id="pen-cost" type="number" step="0.01" min="0" placeholder="Ouro est. (R$)" class="sm:col-span-2 bg-[#0d0b09] border border-amber-500/25 rounded-lg px-3 py-2 text-sm text-amber-100" />
+          <input id="pen-cost" type="number" step="0.01" min="0" placeholder="Custo est. (R$)" class="sm:col-span-2 bg-[#0d0b09] border border-amber-500/25 rounded-lg px-3 py-2.5 text-sm text-amber-50" />
         </div>
-        <textarea id="pen-details" rows="2" placeholder="Detalhes: medidas, onde comprar, ferramentas ou etapas necessárias..." class="w-full bg-[#0d0b09] border border-amber-500/25 rounded-lg px-3.5 py-2 text-xs text-stone-200 focus:border-amber-400 focus:outline-none"></textarea>
-        <button type="submit" class="px-5 py-2 rounded-lg bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-stone-950 font-dnd font-bold text-xs tracking-wider uppercase shadow">
-          + Adicionar Marco na Jornada
+        <textarea id="pen-details" rows="2" placeholder="Descrição detalhada: medidas, onde comprar, materiais ou observações..." class="w-full bg-[#0d0b09] border border-amber-500/25 rounded-lg px-3.5 py-2 text-xs text-stone-200 focus:border-amber-400 focus:outline-none"></textarea>
+        <button type="submit" class="px-5 py-2 rounded-lg bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-stone-950 font-display font-bold text-xs tracking-wider uppercase shadow transition">
+          + Adicionar Atividade
         </button>
       </form>
 
-      <!-- Linha do Tempo Vertical Centralizada -->
-      <div id="pending-timeline" class="relative max-w-5xl mx-auto pt-4 pb-8"></div>
+      <div id="pending-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- ==================== 3. SAÚDE & VITALIDADE (GRID ESTILO "O ESSENCIAL" — IMAGEM 1) ==================== -->
+    <!-- ==================== 3. SAÚDE ==================== -->
     <section id="tab-saude" class="tab-content space-y-6">
       <div>
-        <h2 class="font-dnd text-2xl font-bold tracking-wider text-amber-300 uppercase">Saúde & Vitalidade</h2>
-        <div class="flex items-center gap-2 my-1 text-amber-500/70">
+        <h2 class="font-display text-2xl font-bold tracking-wider text-amber-300 uppercase">Saúde & Rotina Física</h2>
+        <div class="flex items-center gap-2 my-1 text-amber-500/60">
           <span class="h-px w-8 bg-amber-500/50"></span>
           <span class="text-[10px]">◆</span>
           <span class="h-px w-16 bg-amber-500/30"></span>
         </div>
-        <p class="font-lore italic text-base text-stone-400">Curandeiros agendados, alquimia diária de remédios e rotina de treinamento físico.</p>
+        <p class="font-serif italic text-base text-stone-400">Médicos e agendamentos, controle diário de remédios e planilha de treino e esportes.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <!-- Coluna 1: Médicos e Agendamentos -->
-        <div class="tome-panel filigree-box rounded-xl p-5 space-y-4 border-t-2 border-t-sky-500/60">
-          <svg class="filigree-corner filigree-tl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V4a2 2 0 0 1 2-2h8M2 7h5v5M7 2v5"/></svg>
-          <svg class="filigree-corner filigree-tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V4a2 2 0 0 1 2-2h8M2 7h5v5M7 2v5"/></svg>
-
+        <!-- Médicos e Agendamentos -->
+        <div class="gold-panel rounded-xl p-5 space-y-4 border-t-2 border-t-sky-500/60">
           <div class="border-b border-stone-800 pb-2.5">
-            <h3 class="font-dnd font-bold text-sm tracking-wider text-sky-300 uppercase">Curandeiros & Consultas</h3>
-            <p class="font-lore italic text-xs text-stone-400">Agendamentos médicos e exames</p>
+            <h3 class="font-display font-bold text-sm tracking-wider text-sky-300 uppercase">Médicos & Agendamentos</h3>
+            <p class="font-serif italic text-xs text-stone-400">Consultas, retornos e exames</p>
           </div>
-
           <form onsubmit="addDoctor(event)" class="space-y-2">
             <input id="doc-specialty" type="text" required placeholder="Especialidade (ex: Clínico, Dentista)" class="w-full bg-[#0d0b09] border border-stone-800 rounded-lg px-3 py-2 text-xs text-stone-100" />
-            <input id="doc-name" type="text" required placeholder="Nome do médico / clínica" class="w-full bg-[#0d0b09] border border-stone-800 rounded-lg px-3 py-2 text-xs text-stone-100" />
+            <input id="doc-name" type="text" required placeholder="Nome do médico ou clínica" class="w-full bg-[#0d0b09] border border-stone-800 rounded-lg px-3 py-2 text-xs text-stone-100" />
             <div class="grid grid-cols-2 gap-2">
               <input id="doc-date" type="date" required class="w-full bg-[#0d0b09] border border-stone-800 rounded-lg px-2.5 py-2 text-xs text-stone-100" />
               <input id="doc-time" type="time" required class="w-full bg-[#0d0b09] border border-stone-800 rounded-lg px-2.5 py-2 text-xs text-stone-100" />
             </div>
-            <input id="doc-notes" type="text" placeholder="Observações / exames levar" class="w-full bg-[#0d0b09] border border-stone-800 rounded-lg px-3 py-2 text-xs text-stone-100" />
-            <button type="submit" class="w-full bg-sky-900/60 hover:bg-sky-800/70 text-sky-200 border border-sky-500/40 font-dnd text-xs tracking-wider py-2 rounded-lg transition">+ Agendar Consulta</button>
+            <input id="doc-notes" type="text" placeholder="Observações / exames" class="w-full bg-[#0d0b09] border border-stone-800 rounded-lg px-3 py-2 text-xs text-stone-100" />
+            <button type="submit" class="w-full bg-sky-900/55 hover:bg-sky-800/70 text-sky-200 border border-sky-500/40 font-display text-xs tracking-wider py-2 rounded-lg transition">+ Agendar Consulta</button>
           </form>
           <div id="doctors-list" class="space-y-2.5 pt-1"></div>
         </div>
 
-        <!-- Coluna 2: Remédios e Horários -->
-        <div class="tome-panel filigree-box rounded-xl p-5 space-y-4 border-t-2 border-t-amber-500/70">
-          <svg class="filigree-corner filigree-tl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V4a2 2 0 0 1 2-2h8M2 7h5v5M7 2v5"/></svg>
-          <svg class="filigree-corner filigree-tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V4a2 2 0 0 1 2-2h8M2 7h5v5M7 2v5"/></svg>
-
+        <!-- Remédios e Horários -->
+        <div class="gold-panel rounded-xl p-5 space-y-4 border-t-2 border-t-amber-500/70">
           <div class="flex items-center justify-between border-b border-stone-800 pb-2.5">
             <div>
-              <h3 class="font-dnd font-bold text-sm tracking-wider text-amber-300 uppercase">Poções & Remédios</h3>
-              <p class="font-lore italic text-xs text-stone-400">Doses e horários diários (+15 XP)</p>
+              <h3 class="font-display font-bold text-sm tracking-wider text-amber-300 uppercase">Remédios & Horários</h3>
+              <p class="font-serif italic text-xs text-stone-400">Medicações e suplementos diários</p>
             </div>
-            <button onclick="resetMeds()" class="text-[11px] px-2.5 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 font-dnd">Resetar</button>
+            <button onclick="resetMeds()" class="text-[11px] px-2.5 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 font-display">Resetar</button>
           </div>
-
           <form onsubmit="addMed(event)" class="space-y-2">
             <input id="med-name" type="text" required placeholder="Nome do remédio ou suplemento" class="w-full bg-[#0d0b09] border border-stone-800 rounded-lg px-3 py-2 text-xs text-stone-100" />
             <div class="grid grid-cols-2 gap-2">
               <input id="med-dose" type="text" required placeholder="Dose (ex: 500mg, 1 comp)" class="w-full bg-[#0d0b09] border border-stone-800 rounded-lg px-2.5 py-2 text-xs text-stone-100" />
               <input id="med-time" type="time" required class="w-full bg-[#0d0b09] border border-stone-800 rounded-lg px-2.5 py-2 text-xs text-stone-100" />
             </div>
-            <input id="med-freq" type="text" placeholder="Frequência (ex: Pós-almoço, 8/8h)" class="w-full bg-[#0d0b09] border border-stone-800 rounded-lg px-3 py-2 text-xs text-stone-100" />
-            <button type="submit" class="w-full bg-amber-600/30 hover:bg-amber-600/45 text-amber-200 border border-amber-500/40 font-dnd text-xs tracking-wider py-2 rounded-lg transition">+ Adicionar Horário</button>
+            <input id="med-freq" type="text" placeholder="Frequência (ex: Após almoço, 8/8h)" class="w-full bg-[#0d0b09] border border-stone-800 rounded-lg px-3 py-2 text-xs text-stone-100" />
+            <button type="submit" class="w-full bg-amber-600/30 hover:bg-amber-600/45 text-amber-200 border border-amber-500/40 font-display text-xs tracking-wider py-2 rounded-lg transition">+ Adicionar Horário</button>
           </form>
           <div id="meds-list" class="space-y-2.5 pt-1"></div>
         </div>
 
-        <!-- Coluna 3: Treino e Esportes -->
-        <div class="tome-panel filigree-box rounded-xl p-5 space-y-4 border-t-2 border-t-emerald-500/60">
-          <svg class="filigree-corner filigree-tl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V4a2 2 0 0 1 2-2h8M2 7h5v5M7 2v5"/></svg>
-          <svg class="filigree-corner filigree-tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V4a2 2 0 0 1 2-2h8M2 7h5v5M7 2v5"/></svg>
-
+        <!-- Rotina de Treino e Esportes -->
+        <div class="gold-panel rounded-xl p-5 space-y-4 border-t-2 border-t-emerald-500/60">
           <div class="flex items-center justify-between border-b border-stone-800 pb-2.5">
             <div>
-              <h3 class="font-dnd font-bold text-sm tracking-wider text-emerald-300 uppercase">Campo de Treino</h3>
-              <p class="font-lore italic text-xs text-stone-400">Academia e esportes (+40 XP)</p>
+              <h3 class="font-display font-bold text-sm tracking-wider text-emerald-300 uppercase">Treino & Esportes</h3>
+              <p class="font-serif italic text-xs text-stone-400">Academia e práticas esportivas</p>
             </div>
-            <button onclick="resetWorkouts()" class="text-[11px] px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-dnd">Semana</button>
+            <button onclick="resetWorkouts()" class="text-[11px] px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-display">Semana</button>
           </div>
-
           <form onsubmit="addWorkout(event)" class="space-y-2">
             <div class="grid grid-cols-2 gap-2">
               <select id="wrk-day" class="w-full bg-[#0d0b09] border border-stone-800 rounded-lg px-2.5 py-2 text-xs text-stone-100">
@@ -483,37 +413,37 @@
               <input id="wrk-sport" type="text" required placeholder="Ex: Musculação, Futevôlei" class="w-full bg-[#0d0b09] border border-stone-800 rounded-lg px-2.5 py-2 text-xs text-stone-100" />
             </div>
             <input id="wrk-details" type="text" required placeholder="Foco / Série (ex: Peito e Tríceps, 1h)" class="w-full bg-[#0d0b09] border border-stone-800 rounded-lg px-3 py-2 text-xs text-stone-100" />
-            <button type="submit" class="w-full bg-emerald-900/50 hover:bg-emerald-800/60 text-emerald-200 border border-emerald-500/40 font-dnd text-xs tracking-wider py-2 rounded-lg transition">+ Adicionar Treino</button>
+            <button type="submit" class="w-full bg-emerald-900/50 hover:bg-emerald-800/60 text-emerald-200 border border-emerald-500/40 font-display text-xs tracking-wider py-2 rounded-lg transition">+ Adicionar Treino</button>
           </form>
           <div id="workouts-list" class="space-y-2.5 pt-1"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 4. TAVERNA & LAZER ==================== -->
+    <!-- ==================== 4. LAZER ==================== -->
     <section id="tab-lazer" class="tab-content space-y-6">
       <div>
-        <h2 class="font-dnd text-2xl font-bold tracking-wider text-amber-300 uppercase">Taverna & Lazer</h2>
-        <div class="flex items-center gap-2 my-1 text-amber-500/70">
+        <h2 class="font-display text-2xl font-bold tracking-wider text-amber-300 uppercase">Lazer & Entretenimento</h2>
+        <div class="flex items-center gap-2 my-1 text-amber-500/60">
           <span class="h-px w-8 bg-amber-500/50"></span>
           <span class="text-[10px]">◆</span>
           <span class="h-px w-16 bg-amber-500/30"></span>
         </div>
-        <p class="font-lore italic text-base text-stone-400">Campanhas de RPG, jogos, séries, músicas e saídas para descansar entre as jornadas.</p>
+        <p class="font-serif italic text-base text-stone-400">Filmes, séries, jogos, músicas e lugares para visitar no tempo livre.</p>
       </div>
 
-      <form onsubmit="addLeisure(event)" class="tome-panel rounded-xl p-4 space-y-3">
+      <form onsubmit="addLeisure(event)" class="gold-panel rounded-xl p-4 space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-          <input id="lez-title" type="text" required placeholder="Atividade (ex: Sessão de D&D, Sair com amigos, Zerar jogo...)" class="sm:col-span-6 bg-[#0d0b09] border border-stone-800 rounded-lg px-3.5 py-2 text-sm text-stone-100" />
+          <input id="lez-title" type="text" required placeholder="Título ou atividade (ex: Assistir série, sair com amigos, jogar...)" class="sm:col-span-6 bg-[#0d0b09] border border-stone-800 rounded-lg px-3.5 py-2 text-sm text-stone-100" />
           <select id="lez-cat" class="sm:col-span-3 bg-[#0d0b09] border border-stone-800 rounded-lg px-3 py-2 text-sm text-stone-100">
-            <option value="Jogos & RPG">Jogos & RPG</option>
+            <option value="Jogos">Jogos</option>
             <option value="Filmes & Séries">Filmes & Séries</option>
             <option value="Saídas & Viagens">Saídas & Viagens</option>
             <option value="Leitura & Música">Leitura & Música</option>
             <option value="Outros">Outros</option>
           </select>
           <select id="lez-status" class="sm:col-span-2 bg-[#0d0b09] border border-stone-800 rounded-lg px-3 py-2 text-sm text-stone-100">
-            <option value="Na fila">Na fila</option>
+            <option value="Quero fazer">Quero fazer</option>
             <option value="Em andamento">Em andamento</option>
             <option value="Concluído">Concluído</option>
           </select>
@@ -527,7 +457,7 @@
       <div id="leisure-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ==================== 5. FINANCEIRO (MODERNO EDITORIAL) ==================== -->
+    <!-- ==================== 5. FINANCEIRO ==================== -->
     <section id="tab-financeiro" class="tab-content space-y-6">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="modern-panel rounded-2xl p-5 border-l-4 border-l-emerald-400">
@@ -668,7 +598,6 @@
 
     <!-- ==================== 6. RECEITAS FIT & LISTA DE COMPRAS ==================== -->
     <section id="tab-receitas" class="tab-content space-y-6">
-      <!-- Lista de Compras Automática -->
       <div class="modern-panel rounded-2xl p-5 border border-emerald-500/25 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-800 pb-3">
           <div class="flex items-center gap-3">
@@ -704,7 +633,6 @@
         <div id="shopping-list-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
       </div>
 
-      <!-- Importador + Criador + Acervo Fit -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5 space-y-5">
           <div class="modern-panel rounded-2xl p-5 space-y-3 border border-amber-500/25">
@@ -801,8 +729,8 @@
       </div>
     </section>
 
-    <!-- ==================== 7. ESTUDOS & PDFs (BLUEPRINT ENGENHARIA) ==================== -->
-    <section id="tab-estudos" class="tab-content blueprint-bg rounded-2xl p-1 space-y-6">
+    <!-- ==================== 7. ESTUDOS & PDFs ==================== -->
+    <section id="tab-estudos" class="tab-content blueprint-grid rounded-2xl p-1 space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-4 modern-panel rounded-2xl p-5 space-y-4 border-t-4 border-t-cyan-400">
           <h3 class="font-bold text-base text-cyan-300 flex items-center gap-2">
@@ -863,30 +791,102 @@
 
   </main>
 
-  <!-- ==================== GAVETA FLUTUANTE DE ANOTAÇÕES (IGUAL AO BOTÃO DO CANTO SUPERIOR ESQUERDO) ==================== -->
+  <!-- ==================== GAVETA DE ANOTAÇÕES RÁPIDAS ==================== -->
   <div id="notes-drawer" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="parchment-page rounded-xl max-w-lg w-full p-6 space-y-4 relative">
-      <div class="flex items-center justify-between border-b border-amber-900/25 pb-3">
+    <div class="gold-panel rounded-xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-amber-500/20 pb-3">
         <div class="flex items-center gap-2">
-          <i data-lucide="feather" class="w-5 h-5 text-[#8f1d21]"></i>
-          <h3 class="font-dnd font-bold text-lg text-[#3b2814] uppercase">Pergaminho de Anotações Rápidas</h3>
+          <i data-lucide="notebook-pen" class="w-4 h-4 text-amber-400"></i>
+          <h3 class="font-display font-bold text-sm text-amber-300 uppercase tracking-wider">Anotações Rápidas</h3>
         </div>
-        <button onclick="toggleNotesDrawer()" class="text-[#5c4328] hover:text-black"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="toggleNotesDrawer()" class="text-stone-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <p class="font-lore italic text-sm text-[#5c4328]">Rascunhos livres, ideias de campanha, lembretes rápidos ou cálculos — salvo automaticamente.</p>
-      <textarea id="quick-notes-area" oninput="saveQuickNotes()" rows="9" placeholder="Escreva suas anotações aqui..." class="w-full bg-[#e3d4b4]/70 border border-[#b59b6d] rounded-lg p-3.5 font-lore text-base text-[#261d13] placeholder:text-[#7a6242] focus:outline-none focus:border-[#8f1d21]"></textarea>
-      <div class="flex justify-between items-center text-xs text-[#6e5435]">
-        <span id="notes-saved-status" class="font-lore italic">Salvo no grimório</span>
-        <button onclick="toggleNotesDrawer()" class="px-4 py-1.5 rounded-lg bg-[#8f1d21] text-[#f4df9e] font-dnd text-xs tracking-wider uppercase">Fechar</button>
+      <p class="font-serif italic text-sm text-stone-400">Rascunhos livres, lembretes ou ideias — salvo automaticamente e sincronizado se a nuvem estiver ativa.</p>
+      <textarea id="quick-notes-area" oninput="saveQuickNotes()" rows="9" placeholder="Escreva suas anotações aqui..." class="w-full bg-[#0d0b09] border border-amber-500/25 rounded-lg p-3.5 text-sm text-stone-100 placeholder:text-stone-600 focus:outline-none focus:border-amber-400"></textarea>
+      <div class="flex justify-end">
+        <button onclick="toggleNotesDrawer()" class="px-4 py-1.5 rounded-lg bg-amber-500 text-stone-950 font-display font-bold text-xs tracking-wider uppercase">Concluir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE PERFIL DE USUÁRIO & SINCRONIZAÇÃO MULTI-USUÁRIO ==================== -->
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="gold-panel rounded-2xl max-w-lg w-full p-6 space-y-5 my-auto">
+      <div class="flex items-center justify-between border-b border-amber-500/20 pb-3">
+        <h3 class="font-display font-bold text-base text-amber-300 uppercase tracking-wider">Perfil de Usuário & Nuvem Compartilhada</h3>
+        <button onclick="closeProfileModal()" class="text-stone-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <!-- 1. Identificação do Perfil Atual -->
+      <div class="space-y-3 bg-[#0d0b09] border border-stone-800 rounded-xl p-4">
+        <h4 class="text-xs font-display uppercase tracking-wider text-amber-200">1. Seu Perfil neste Dispositivo</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="sm:col-span-2">
+            <label class="text-[11px] text-stone-400">Seu Nome (aparece nos itens criados)</label>
+            <input id="prof-name" type="text" placeholder="Ex: Áthyla" class="w-full mt-1 bg-stone-950 border border-stone-700 rounded-lg px-3 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label class="text-[11px] text-stone-400">Cor do Perfil</label>
+            <select id="prof-color" class="w-full mt-1 bg-stone-950 border border-stone-700 rounded-lg px-2.5 py-2 text-sm text-white">
+              <option value="#f59e0b">Dourado</option>
+              <option value="#10b981">Esmeralda</option>
+              <option value="#38bdf8">Ciano</option>
+              <option value="#a855f7">Violeta</option>
+              <option value="#f43f5e">Coral</option>
+            </select>
+          </div>
+        </div>
+        <button onclick="saveLocalProfile()" class="w-full bg-amber-500 hover:bg-amber-400 text-stone-950 font-display font-bold py-2 rounded-lg text-xs tracking-wider uppercase transition">
+          Salvar Perfil
+        </button>
+      </div>
+
+      <!-- 2. Conexão na Nuvem (PC + Celular + Outras Pessoas) -->
+      <div class="space-y-3 bg-[#0d0b09] border border-amber-500/25 rounded-xl p-4">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-display uppercase tracking-wider text-emerald-300">2. Sincronização Online (PC, Celular & Convidados)</h4>
+          <span id="modal-cloud-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-stone-800 text-stone-300">Desconectado</span>
+        </div>
+        <p class="text-xs text-stone-400 leading-relaxed">
+          Para acessar no celular e permitir que outras pessoas vejam e editem com você em tempo real, cole abaixo a URL gratuita do seu <strong>Firebase Realtime Database</strong> e escolha um código de sala.
+        </p>
+
+        <div class="space-y-2.5">
+          <div>
+            <label class="text-[11px] text-stone-400">URL do Firebase Realtime Database</label>
+            <input id="cloud-db-url" type="url" placeholder="https://seu-projeto-default-rtdb.firebaseio.com" class="w-full mt-1 bg-stone-950 border border-stone-700 rounded-lg px-3 py-2 text-xs font-mono text-emerald-200" />
+          </div>
+          <div>
+            <label class="text-[11px] text-stone-400">Código da Sala Compartilhada</label>
+            <input id="cloud-room-id" type="text" placeholder="Ex: central-athyla" class="w-full mt-1 bg-stone-950 border border-stone-700 rounded-lg px-3 py-2 text-xs font-mono text-white" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button onclick="connectCloudSync()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2 px-3 rounded-lg text-xs transition">
+            Conectar & Sincronizar
+          </button>
+          <button onclick="copyInviteLink()" class="flex items-center gap-1.5 bg-stone-800 hover:bg-stone-700 text-amber-200 border border-amber-500/30 py-2 px-3 rounded-lg text-xs transition">
+            <i data-lucide="link" class="w-3.5 h-3.5"></i> Copiar Link de Convite
+          </button>
+          <button onclick="disconnectCloudSync()" class="bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 border border-rose-500/30 py-2 px-3 rounded-lg text-xs transition">
+            Desconectar
+          </button>
+        </div>
+
+        <div id="active-members-box" class="hidden pt-2 border-t border-stone-800">
+          <span class="text-[11px] text-stone-400 block mb-1.5">Perfis participantes nesta sala:</span>
+          <div id="active-members-list" class="flex flex-wrap gap-1.5"></div>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- ==================== MODAL DE EDIÇÃO INTERATIVA ==================== -->
   <div id="edit-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="tome-panel filigree-box rounded-xl max-w-md w-full p-5 space-y-4">
+    <div class="gold-panel rounded-xl max-w-md w-full p-5 space-y-4">
       <div class="flex items-center justify-between border-b border-amber-500/20 pb-3">
-        <h3 id="modal-title" class="font-dnd font-bold text-amber-300 uppercase text-sm tracking-wider">Editar Registro</h3>
+        <h3 id="modal-title" class="font-display font-bold text-amber-300 uppercase text-sm tracking-wider">Editar Registro</h3>
         <button onclick="closeEditModal()" class="text-stone-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div id="modal-body" class="space-y-3"></div>
@@ -894,24 +894,6 @@
   </div>
 
   <script>
-    // ==================== UTILITÁRIOS ROMANOS & FORMATAÇÃO ====================
-    function toRoman(num) {
-      const lookup = [
-        ['M',1000],['CM',900],['D',500],['CD',400],
-        ['C',100],['XC',90],['L',50],['XL',40],
-        ['X',10],['IX',9],['V',5],['IV',4],['I',1]
-      ];
-      let roman = '';
-      let n = Math.max(1, num);
-      for (const [letter, val] of lookup) {
-        while (n >= val) {
-          roman += letter;
-          n -= val;
-        }
-      }
-      return roman;
-    }
-
     // ==================== DICIONÁRIO NUTRICIONAL & RECEITAS FIT ====================
     const FOOD_KCAL_DB = [
       { keys: ['frango', 'peito de frango'], kcal100: 159, unitGrams: 100 },
@@ -1027,29 +1009,57 @@
       }
     ];
 
-    // ==================== ESTADO & MIGRAÇÃO ====================
-    const STORAGE_KEY = 'central_pessoal_v2';
-    const LEGACY_KEY = 'central_pessoal_v1';
+    // ==================== PERFIL LOCAL & CONFIGURAÇÃO DE NUVEM ====================
+    const STORAGE_KEY = 'central_pessoal_v3';
+    const PREV_KEYS = ['central_pessoal_v2', 'central_pessoal_v1'];
+    const PROFILE_KEY = 'central_pessoal_user_profile';
+    const CLOUD_CFG_KEY = 'central_pessoal_cloud_cfg';
+
+    let localProfile = JSON.parse(localStorage.getItem(PROFILE_KEY)) || {
+      name: 'Áthyla',
+      color: '#f59e0b'
+    };
+
+    let cloudConfig = JSON.parse(localStorage.getItem(CLOUD_CFG_KEY)) || {
+      dbUrl: '',
+      roomId: 'central-athyla'
+    };
+
+    // Verifica se abriu por Link de Convite (?db=...&sala=...)
+    (function checkInviteParams() {
+      const params = new URLSearchParams(window.location.search);
+      const dbParam = params.get('db');
+      const salaParam = params.get('sala');
+      if (dbParam && salaParam) {
+        cloudConfig = { dbUrl: dbParam.replace(/\/+$/, ''), roomId: salaParam.trim() };
+        localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudConfig));
+        // Limpa parâmetros da barra de endereços
+        window.history.replaceState({}, document.title, window.location.pathname);
+        if (!localStorage.getItem(PROFILE_KEY)) {
+          const guestName = prompt('Você entrou em um painel compartilhado! Qual é o seu nome para identificar suas edições?', 'Convidado');
+          if (guestName && guestName.trim()) {
+            localProfile = { name: guestName.trim(), color: '#10b981' };
+            localStorage.setItem(PROFILE_KEY, JSON.stringify(localProfile));
+          }
+        }
+      }
+    })();
 
     const initialDefaultState = {
-      hero: {
-        name: 'Áthyla',
-        charClass: 'Artífice de Batalha',
-        xp: 0,
-        level: 1
-      },
+      members: {},
       quickNotes: '',
       dailyTasks: [
         {
           id: 1,
-          title: 'Rotina do Alvorecer & Preparo',
-          period: 'Alvorada (Manhã)',
+          title: 'Organizar rotina e metas do dia',
+          period: 'Manhã',
           time: '08:00',
-          description: 'O dia começa com a organização do equipamento, revisão das metas da engenharia e preparo das provisões da dieta.',
+          description: 'Revisar prioridades da faculdade, treino e alimentação.',
           done: false,
+          author: 'Áthyla',
           subtasks: [
-            { id: 11, text: 'Checar horários das aulas e listas pendentes', done: false },
-            { id: 12, text: 'Separar refeições e hidratação do dia', done: false }
+            { id: 11, text: 'Checar horários das aulas e listas', done: false },
+            { id: 12, text: 'Separar refeições do dia', done: false }
           ]
         }
       ],
@@ -1070,11 +1080,12 @@
           title: 'Comprar o espelho do banheiro e arrumar ele',
           priority: 'Alta',
           cost: 0,
-          details: 'Tirar as medidas exatas da parede do banheiro, adquirir o espelho com acabamento e fixar nivelado com segurança.',
+          details: 'Tirar as medidas exatas da parede, comprar espelho com acabamento e fixar com segurança.',
           done: false,
+          author: 'Áthyla',
           subtasks: [
             { id: 201, text: 'Medir largura e altura do espaço na parede', done: false },
-            { id: 202, text: 'Comprar espelho e fita dupla face reforçada / suporte', done: false },
+            { id: 202, text: 'Comprar espelho e suporte / fita dupla face reforçada', done: false },
             { id: 203, text: 'Nivelar e instalar na parede', done: false }
           ]
         }
@@ -1082,50 +1093,245 @@
     };
 
     function loadInitialState() {
-      const savedV2 = localStorage.getItem(STORAGE_KEY);
-      if (savedV2) {
-        const parsed = JSON.parse(savedV2);
-        return {
-          ...initialDefaultState,
-          ...parsed,
-          hero: { ...initialDefaultState.hero, ...(parsed.hero || {}) },
-          shoppingMultipliers: parsed.shoppingMultipliers || {},
-          checkedGroceries: parsed.checkedGroceries || {}
-        };
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return { ...initialDefaultState, ...parsed };
       }
-      const savedV1 = localStorage.getItem(LEGACY_KEY);
-      if (savedV1) {
-        const old = JSON.parse(savedV1);
-        return {
-          ...initialDefaultState,
-          dailyTasks: (old.dailyTasks || []).map(t => ({ ...t, description: t.description || '', subtasks: t.subtasks || [] })),
-          incomes: old.incomes || [],
-          expenses: old.expenses || [],
-          doctors: old.doctors || [],
-          meds: old.meds || [],
-          workouts: old.workouts || [],
-          recipes: [...(old.recipes || []), ...DEFAULT_FIT_RECIPES],
-          subjects: old.subjects || [],
-          studyTasks: old.studyTasks || [],
-          leisure: (old.leisure || []).map(l => ({ ...l, desc: l.desc || '' })),
-          pending: (old.pending || []).map(p => ({ ...p, subtasks: p.subtasks || [] }))
-        };
+      for (const oldKey of PREV_KEYS) {
+        const oldRaw = localStorage.getItem(oldKey);
+        if (oldRaw) {
+          const old = JSON.parse(oldRaw);
+          return {
+            ...initialDefaultState,
+            quickNotes: old.quickNotes || '',
+            dailyTasks: (old.dailyTasks || []).map(t => ({ ...t, description: t.description || '', subtasks: t.subtasks || [] })),
+            incomes: old.incomes || [],
+            expenses: old.expenses || [],
+            doctors: old.doctors || [],
+            meds: old.meds || [],
+            workouts: old.workouts || [],
+            recipes: old.recipes && old.recipes.length ? old.recipes : [...DEFAULT_FIT_RECIPES],
+            shoppingMultipliers: old.shoppingMultipliers || {},
+            checkedGroceries: old.checkedGroceries || {},
+            subjects: old.subjects || [],
+            studyTasks: old.studyTasks || [],
+            leisure: (old.leisure || []).map(l => ({ ...l, desc: l.desc || '' })),
+            pending: (old.pending || []).map(p => ({ ...p, subtasks: p.subtasks || [] }))
+          };
+        }
       }
       return initialDefaultState;
     }
 
     let state = loadInitialState();
-    let selectedDailyId = state.dailyTasks[0]?.id || null;
     let draftIngredients = [];
     let draftRecipeImage = '';
     let expenseChartInstance = null;
-    let currentThemeMode = 'dnd';
+    let currentThemeMode = 'gold';
+    let cloudEventSource = null;
+    let isApplyingRemoteUpdate = false;
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      updateHUD();
+    function registerCurrentMember() {
+      state.members = state.members || {};
+      state.members[localProfile.name] = {
+        name: localProfile.name,
+        color: localProfile.color,
+        lastSeen: new Date().toISOString()
+      };
     }
 
+    function saveState() {
+      registerCurrentMember();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateHUD();
+      if (!isApplyingRemoteUpdate && cloudConfig.dbUrl && cloudConfig.roomId) {
+        pushStateToCloud();
+      }
+    }
+
+    // ==================== MOTOR DE SINCRONIZAÇÃO NA NUVEM (FIREBASE REST + SSE) ====================
+    function getCloudEndpoint() {
+      const base = (cloudConfig.dbUrl || '').trim().replace(/\/+$/, '');
+      const room = (cloudConfig.roomId || 'default').trim().replace(/[^a-zA-Z0-9_-]/g, '-');
+      return `${base}/salas/${room}.json`;
+    }
+
+    async function pushStateToCloud() {
+      if (!cloudConfig.dbUrl) return;
+      try {
+        setSyncVisual('syncing');
+        const res = await fetch(getCloudEndpoint(), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state)
+        });
+        if (res.ok) setSyncVisual('online');
+        else setSyncVisual('error');
+      } catch (e) {
+        setSyncVisual('error');
+      }
+    }
+
+    function startCloudListener() {
+      if (cloudEventSource) {
+        cloudEventSource.close();
+        cloudEventSource = null;
+      }
+      if (!cloudConfig.dbUrl || !cloudConfig.roomId) {
+        setSyncVisual('local');
+        return;
+      }
+
+      setSyncVisual('syncing');
+      try {
+        const url = getCloudEndpoint();
+        cloudEventSource = new EventSource(url);
+
+        cloudEventSource.addEventListener('put', (e) => {
+          try {
+            const payload = JSON.parse(e.data);
+            if (payload && payload.data && typeof payload.data === 'object') {
+              isApplyingRemoteUpdate = true;
+              state = {
+                ...initialDefaultState,
+                ...payload.data,
+                members: payload.data.members || {},
+                dailyTasks: payload.data.dailyTasks || [],
+                incomes: payload.data.incomes || [],
+                expenses: payload.data.expenses || [],
+                doctors: payload.data.doctors || [],
+                meds: payload.data.meds || [],
+                workouts: payload.data.workouts || [],
+                recipes: payload.data.recipes || [...DEFAULT_FIT_RECIPES],
+                shoppingMultipliers: payload.data.shoppingMultipliers || {},
+                checkedGroceries: payload.data.checkedGroceries || {},
+                subjects: payload.data.subjects || [],
+                studyTasks: payload.data.studyTasks || [],
+                leisure: payload.data.leisure || [],
+                pending: payload.data.pending || []
+              };
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              renderAll();
+              isApplyingRemoteUpdate = false;
+            } else if (payload && payload.data === null) {
+              // Sala nova vazia na nuvem: envia dados locais iniciais
+              pushStateToCloud();
+            }
+            setSyncVisual('online');
+          } catch (err) {
+            isApplyingRemoteUpdate = false;
+          }
+        });
+
+        cloudEventSource.onerror = () => {
+          setSyncVisual('error');
+        };
+      } catch (err) {
+        setSyncVisual('error');
+      }
+    }
+
+    function setSyncVisual(status) {
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('sync-label');
+      const badge = document.getElementById('modal-cloud-badge');
+      if (!dot || !label) return;
+
+      if (status === 'online') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        label.textContent = `Online • ${cloudConfig.roomId}`;
+        if (badge) { badge.textContent = 'Conectado em Tempo Real'; badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300'; }
+      } else if (status === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
+        label.textContent = 'Sincronizando...';
+      } else if (status === 'error') {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+        label.textContent = 'Erro na Nuvem';
+        if (badge) { badge.textContent = 'Verifique a URL do Firebase'; badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/20 text-rose-300'; }
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        label.textContent = 'Local';
+        if (badge) { badge.textContent = 'Apenas neste dispositivo'; badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-stone-800 text-stone-300'; }
+      }
+    }
+
+    function openProfileAndSyncModal() {
+      document.getElementById('prof-name').value = localProfile.name;
+      document.getElementById('prof-color').value = localProfile.color;
+      document.getElementById('cloud-db-url').value = cloudConfig.dbUrl || '';
+      document.getElementById('cloud-room-id').value = cloudConfig.roomId || 'central-athyla';
+
+      const membersBox = document.getElementById('active-members-box');
+      const membersList = document.getElementById('active-members-list');
+      const members = Object.values(state.members || {});
+      if (members.length) {
+        membersBox.classList.remove('hidden');
+        membersList.innerHTML = members.map(m => `
+          <span class="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-stone-900 border border-stone-700 text-stone-200">
+            <span class="w-2 h-2 rounded-full" style="background:${escapeHtml(m.color || '#f59e0b')}"></span>
+            ${escapeHtml(m.name)}
+          </span>
+        `).join('');
+      } else {
+        membersBox.classList.add('hidden');
+      }
+
+      document.getElementById('profile-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profile-modal').classList.add('hidden');
+    }
+
+    function saveLocalProfile() {
+      const name = document.getElementById('prof-name').value.trim();
+      const color = document.getElementById('prof-color').value;
+      if (!name) return;
+      localProfile = { name, color };
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(localProfile));
+      saveState();
+      updateHUD();
+      alert(`Perfil atualizado para ${name}!`);
+    }
+
+    function connectCloudSync() {
+      const dbUrl = document.getElementById('cloud-db-url').value.trim().replace(/\/+$/, '');
+      const roomId = document.getElementById('cloud-room-id').value.trim() || 'central-athyla';
+      if (!dbUrl || !dbUrl.startsWith('https://')) {
+        alert('Insira uma URL válida do Firebase Realtime Database (começando com https://).');
+        return;
+      }
+      cloudConfig = { dbUrl, roomId };
+      localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudConfig));
+      startCloudListener();
+      closeProfileModal();
+    }
+
+    function disconnectCloudSync() {
+      cloudConfig = { dbUrl: '', roomId: cloudConfig.roomId };
+      localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudConfig));
+      if (cloudEventSource) { cloudEventSource.close(); cloudEventSource = null; }
+      setSyncVisual('local');
+      closeProfileModal();
+    }
+
+    function copyInviteLink() {
+      const dbUrl = document.getElementById('cloud-db-url').value.trim().replace(/\/+$/, '');
+      const roomId = document.getElementById('cloud-room-id').value.trim() || 'central-athyla';
+      if (!dbUrl) {
+        alert('Conecte primeiro a URL do Firebase para gerar um link compartilhável.');
+        return;
+      }
+      const baseUrl = window.location.origin + window.location.pathname;
+      const invite = `${baseUrl}?db=${encodeURIComponent(dbUrl)}&sala=${encodeURIComponent(roomId)}`;
+      navigator.clipboard.writeText(invite).then(() => {
+        alert('Link de convite copiado! Envie para seu celular ou para outra pessoa acessar e editar este painel junto com você.');
+      });
+    }
+
+    // ==================== UTILITÁRIOS GERAIS ====================
     function escapeHtml(text) {
       if (!text) return '';
       return String(text)
@@ -1145,49 +1351,6 @@
       return `${d}/${m}/${y}`;
     }
 
-    // ==================== XP, D20 & ANOTAÇÕES FLUTUANTES ====================
-    function grantXP(amount) {
-      state.hero.xp = Math.max(0, (state.hero.xp || 0) + amount);
-      const xpNeeded = state.hero.level * 100;
-
-      if (state.hero.xp >= xpNeeded) {
-        state.hero.xp -= xpNeeded;
-        state.hero.level += 1;
-        if (typeof confetti === 'function') {
-          confetti({ particleCount: 75, spread: 65, origin: { y: 0.7 }, colors: ['#d4af37', '#f0d78c', '#8f1d21'] });
-        }
-      }
-
-      const toast = document.createElement('div');
-      toast.className = 'xp-toast font-dnd font-bold text-sm text-amber-300 bg-[#14110d]/95 border border-amber-500/50 px-3 py-1 rounded-lg shadow-xl';
-      toast.textContent = `+${amount} XP`;
-      toast.style.left = `${Math.min(window.innerWidth - 95, Math.max(20, window.innerWidth / 2))}px`;
-      toast.style.top = `140px`;
-      document.body.appendChild(toast);
-      setTimeout(() => toast.remove(), 1400);
-
-      saveState();
-    }
-
-    function rollD20() {
-      const icon = document.getElementById('d20-icon');
-      const resEl = document.getElementById('d20-result');
-      icon.classList.remove('dice-rolling');
-      void icon.offsetWidth;
-      icon.classList.add('dice-rolling');
-
-      const roll = Math.floor(Math.random() * 20) + 1;
-      resEl.textContent = roll;
-      if (roll === 20) {
-        resEl.className = 'text-emerald-400 font-black';
-        if (typeof confetti === 'function') confetti({ particleCount: 45, spread: 50, origin: { y: 0.2 }, colors: ['#d4af37', '#f0d78c'] });
-      } else if (roll === 1) {
-        resEl.className = 'text-rose-400 font-black';
-      } else {
-        resEl.className = 'text-amber-200';
-      }
-    }
-
     function toggleNotesDrawer() {
       const drawer = document.getElementById('notes-drawer');
       drawer.classList.toggle('hidden');
@@ -1202,46 +1365,21 @@
       saveState();
     }
 
-    function editHeroProfile() {
-      openEditModal('Editar Ficha do Personagem', `
-        <div class="space-y-3">
-          <div>
-            <label class="text-xs text-stone-400">Nome</label>
-            <input id="edit-hero-name" type="text" value="${escapeHtml(state.hero.name)}" class="w-full mt-1 bg-[#0d0b09] border border-stone-700 rounded-lg px-3 py-2 text-sm text-white" />
-          </div>
-          <div>
-            <label class="text-xs text-stone-400">Classe / Título</label>
-            <input id="edit-hero-class" type="text" value="${escapeHtml(state.hero.charClass)}" class="w-full mt-1 bg-[#0d0b09] border border-stone-700 rounded-lg px-3 py-2 text-sm text-white" />
-          </div>
-          <button onclick="saveHeroProfile()" class="w-full bg-amber-500 hover:bg-amber-400 text-stone-950 font-dnd font-bold py-2.5 rounded-lg text-xs tracking-wider uppercase">Salvar Ficha</button>
-        </div>
-      `);
-    }
-
-    function saveHeroProfile() {
-      const n = document.getElementById('edit-hero-name').value.trim();
-      const c = document.getElementById('edit-hero-class').value.trim();
-      if (n) state.hero.name = n;
-      if (c) state.hero.charClass = c;
-      saveState();
-      closeEditModal();
-    }
-
-    // ==================== NAVEGAÇÃO ENTRE ABAS & AMBIENTAÇÃO ====================
+    // ==================== NAVEGAÇÃO ENTRE ABAS ====================
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const mode = btn.dataset.mode || 'dnd';
+        const mode = btn.dataset.mode || 'gold';
         currentThemeMode = mode;
 
         document.querySelectorAll('.nav-btn').forEach(b => {
-          const isDnd = b.dataset.mode === 'dnd';
-          b.className = `nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs ${isDnd ? 'font-dnd tracking-wider' : 'font-semibold tracking-wide'} uppercase text-stone-400 hover:text-amber-200 border border-transparent transition`;
+          const isGold = b.dataset.mode === 'gold';
+          b.className = `nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs ${isGold ? 'font-display tracking-wider' : 'font-semibold tracking-wide'} uppercase text-stone-400 hover:text-amber-200 border border-transparent transition`;
         });
 
-        if (mode === 'dnd') {
-          btn.className = 'nav-btn active flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-dnd tracking-wider uppercase text-amber-300 bg-amber-500/15 border border-amber-500/40 transition';
+        if (mode === 'gold') {
+          btn.className = 'nav-btn active flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-display tracking-wider uppercase text-amber-300 bg-amber-500/15 border border-amber-500/40 transition';
           document.documentElement.style.setProperty('--bg-base', '#0b0a09');
-          document.getElementById('dnd-top-banner').classList.remove('hidden');
+          document.getElementById('gold-overview-banner').classList.remove('hidden');
         } else {
           const colors = {
             finance: 'text-violet-300 bg-violet-500/15 border-violet-500/40',
@@ -1251,7 +1389,7 @@
           const bgColors = { finance: '#0a0b10', recipes: '#100c0a', studies: '#080e14' };
           btn.className = `nav-btn active flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide uppercase border transition ${colors[mode]}`;
           document.documentElement.style.setProperty('--bg-base', bgColors[mode]);
-          document.getElementById('dnd-top-banner').classList.add('hidden');
+          document.getElementById('gold-overview-banner').classList.add('hidden');
         }
 
         const target = btn.dataset.tab;
@@ -1268,59 +1406,48 @@
     function handleGlobalSearch() {
       const q = document.getElementById('global-search').value.toLowerCase().trim();
       const box = document.getElementById('global-search-results');
-      if (!q) {
-        box.classList.add('hidden');
-        return;
-      }
+      if (!q) { box.classList.add('hidden'); return; }
 
       const hits = [];
       state.dailyTasks.forEach(t => {
         if (t.title.toLowerCase().includes(q) || (t.description || '').toLowerCase().includes(q)) {
-          hits.push({ tab: 'diario', label: 'Quest Diária', text: t.title, id: t.id });
+          hits.push({ tab: 'diario', label: 'Tarefa Diária', text: t.title });
         }
       });
       state.pending.forEach(p => {
         if (p.title.toLowerCase().includes(q) || (p.details || '').toLowerCase().includes(q)) {
-          hits.push({ tab: 'pendentes', label: 'Pendência', text: p.title });
+          hits.push({ tab: 'pendentes', label: 'Não Concluída', text: p.title });
         }
       });
       state.recipes.forEach(r => {
-        if (r.name.toLowerCase().includes(q)) {
-          hits.push({ tab: 'receitas', label: 'Receita Fit', text: r.name });
-        }
+        if (r.name.toLowerCase().includes(q)) hits.push({ tab: 'receitas', label: 'Receita Fit', text: r.name });
       });
       state.subjects.forEach(s => {
-        if (s.name.toLowerCase().includes(q)) {
-          hits.push({ tab: 'estudos', label: 'Matéria', text: s.name });
-        }
+        if (s.name.toLowerCase().includes(q)) hits.push({ tab: 'estudos', label: 'Matéria', text: s.name });
       });
       state.expenses.forEach(e => {
-        if (e.name.toLowerCase().includes(q)) {
-          hits.push({ tab: 'financeiro', label: 'Gasto', text: `${e.name} (${formatBRL(e.cost)})` });
-        }
+        if (e.name.toLowerCase().includes(q)) hits.push({ tab: 'financeiro', label: 'Gasto', text: `${e.name} (${formatBRL(e.cost)})` });
       });
 
       box.classList.remove('hidden');
       if (!hits.length) {
-        box.innerHTML = `<p class="font-lore italic text-stone-400">Nenhum registro encontrado no grimório para "${escapeHtml(q)}".</p>`;
+        box.innerHTML = `<p class="font-serif italic text-stone-400">Nenhum resultado encontrado para "${escapeHtml(q)}".</p>`;
         return;
       }
 
       box.innerHTML = hits.slice(0, 6).map(h => `
-        <button onclick="jumpToSearchResult('${h.tab}', ${h.id || 'null'})" class="w-full text-left flex items-center justify-between px-3 py-1.5 rounded-lg hover:bg-amber-500/10 transition">
+        <button onclick="jumpToSearchResult('${h.tab}')" class="w-full text-left flex items-center justify-between px-3 py-1.5 rounded-lg hover:bg-amber-500/10 transition">
           <span class="text-amber-100 font-medium">${escapeHtml(h.text)}</span>
-          <span class="text-[10px] font-dnd uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/25">${h.label}</span>
+          <span class="text-[10px] font-display uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/25">${h.label}</span>
         </button>
       `).join('');
     }
 
-    function jumpToSearchResult(tabName, itemId) {
+    function jumpToSearchResult(tabName) {
       document.getElementById('global-search-results').classList.add('hidden');
       document.getElementById('global-search').value = '';
-      if (tabName === 'diario' && itemId) selectedDailyId = itemId;
       const btn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
       if (btn) btn.click();
-      if (tabName === 'diario') renderDaily();
     }
 
     // ==================== BACKUP JSON ====================
@@ -1329,7 +1456,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `grimorio-athyla-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `central-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -1344,7 +1471,7 @@
           state = { ...initialDefaultState, ...parsed };
           saveState();
           renderAll();
-          alert('Grimório restaurado com sucesso!');
+          alert('Backup restaurado com sucesso!');
         } catch {
           alert('Arquivo inválido.');
         }
@@ -1364,12 +1491,7 @@
       document.getElementById('edit-modal').classList.add('hidden');
     }
 
-    // ==================== 1. QUESTS DIÁRIAS (LIVRO ABERTO DE PERGAMINHO) ====================
-    function toggleNewQuestForm() {
-      const form = document.getElementById('new-quest-form');
-      form.classList.toggle('hidden');
-    }
-
+    // ==================== 1. TAREFAS DIÁRIAS ====================
     function addDailyTask(e) {
       e.preventDefault();
       const title = document.getElementById('daily-title').value.trim();
@@ -1378,24 +1500,18 @@
       const description = document.getElementById('daily-desc').value.trim();
       if (!title) return;
 
-      const newId = Date.now();
       state.dailyTasks.push({
-        id: newId,
+        id: Date.now(),
         title,
         period,
         time,
         description,
         done: false,
+        author: localProfile.name,
         subtasks: []
       });
-      selectedDailyId = newId;
       e.target.reset();
       saveState();
-      renderDaily();
-    }
-
-    function selectDailyChapter(id) {
-      selectedDailyId = id;
       renderDaily();
     }
 
@@ -1403,8 +1519,7 @@
       const t = state.dailyTasks.find(x => x.id === id);
       if (!t) return;
       t.done = !t.done;
-      if (t.done) grantXP(25);
-      else saveState();
+      saveState();
       renderDaily();
     }
 
@@ -1428,8 +1543,7 @@
       const sub = t.subtasks.find(s => s.id === subId);
       if (sub) {
         sub.done = !sub.done;
-        if (sub.done) grantXP(10);
-        else saveState();
+        saveState();
         renderDaily();
       }
     }
@@ -1445,20 +1559,20 @@
     function openEditDaily(id) {
       const t = state.dailyTasks.find(x => x.id === id);
       if (!t) return;
-      openEditModal('Editar Capítulo / Quest', `
+      openEditModal('Editar Tarefa Diária', `
         <div class="space-y-3">
           <div>
-            <label class="text-xs text-stone-400">Nome da Quest</label>
+            <label class="text-xs text-stone-400">Nome da Tarefa</label>
             <input id="ed-d-title" type="text" value="${escapeHtml(t.title)}" class="w-full mt-1 bg-[#0d0b09] border border-stone-700 rounded-lg px-3 py-2 text-sm text-white" />
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="text-xs text-stone-400">Turno</label>
+              <label class="text-xs text-stone-400">Período</label>
               <select id="ed-d-period" class="w-full mt-1 bg-[#0d0b09] border border-stone-700 rounded-lg px-3 py-2 text-sm text-white">
-                <option value="Alvorada (Manhã)" ${t.period.includes('Manhã') ? 'selected' : ''}>Alvorada (Manhã)</option>
-                <option value="Sol Alto (Tarde)" ${t.period.includes('Tarde') ? 'selected' : ''}>Sol Alto (Tarde)</option>
-                <option value="Crepúsculo (Noite)" ${t.period.includes('Noite') ? 'selected' : ''}>Crepúsculo (Noite)</option>
-                <option value="Turno Livre" ${t.period.includes('Livre') ? 'selected' : ''}>Turno Livre</option>
+                <option value="Manhã" ${t.period.includes('Manhã') ? 'selected' : ''}>Manhã</option>
+                <option value="Tarde" ${t.period.includes('Tarde') ? 'selected' : ''}>Tarde</option>
+                <option value="Noite" ${t.period.includes('Noite') ? 'selected' : ''}>Noite</option>
+                <option value="Qualquer horário" ${t.period.includes('Qualquer') ? 'selected' : ''}>Qualquer horário</option>
               </select>
             </div>
             <div>
@@ -1467,10 +1581,10 @@
             </div>
           </div>
           <div>
-            <label class="text-xs text-stone-400">Descrição / Relato</label>
+            <label class="text-xs text-stone-400">Descrição</label>
             <textarea id="ed-d-desc" rows="3" class="w-full mt-1 bg-[#0d0b09] border border-stone-700 rounded-lg px-3 py-2 text-sm text-white">${escapeHtml(t.description || '')}</textarea>
           </div>
-          <button onclick="saveEditDaily(${id})" class="w-full bg-amber-500 hover:bg-amber-400 text-stone-950 font-dnd font-bold py-2.5 rounded-lg text-xs tracking-wider uppercase">Salvar Alterações</button>
+          <button onclick="saveEditDaily(${id})" class="w-full bg-amber-500 hover:bg-amber-400 text-stone-950 font-display font-bold py-2.5 rounded-lg text-xs tracking-wider uppercase">Salvar Alterações</button>
         </div>
       `);
     }
@@ -1489,7 +1603,6 @@
 
     function deleteDaily(id) {
       state.dailyTasks = state.dailyTasks.filter(x => x.id !== id);
-      if (selectedDailyId === id) selectedDailyId = state.dailyTasks[0]?.id || null;
       saveState();
       renderDaily();
     }
@@ -1504,133 +1617,78 @@
     }
 
     function renderDaily() {
-      const indexEl = document.getElementById('daily-roman-index');
-      const bookEl = document.getElementById('daily-book-content');
+      const container = document.getElementById('daily-list');
+      const filter = document.getElementById('daily-filter-period')?.value || 'all';
+      const filtered = state.dailyTasks.filter(t => filter === 'all' || (t.period || '').includes(filter));
 
-      if (!state.dailyTasks.length) {
-        indexEl.innerHTML = `<p class="font-lore italic text-sm text-stone-500">Nenhuma quest inscrita hoje.</p>`;
-        bookEl.innerHTML = `
-          <div class="text-center py-12 space-y-2">
-            <p class="font-dnd text-lg text-[#5c4328] uppercase">Página em Branco</p>
-            <p class="font-lore italic text-base text-[#7a6242]">Adicione uma quest acima para escrever o primeiro capítulo do dia.</p>
-          </div>`;
+      if (!filtered.length) {
+        container.innerHTML = `<div class="col-span-full gold-panel rounded-xl p-8 text-center font-serif italic text-stone-500">Nenhuma tarefa cadastrada para este filtro.</div>`;
         return;
       }
 
-      if (!state.dailyTasks.some(t => t.id === selectedDailyId)) {
-        selectedDailyId = state.dailyTasks[0].id;
-      }
-
-      // Renderiza Índice Lateral com Algarismos Romanos
-      indexEl.innerHTML = state.dailyTasks.map((t, idx) => {
-        const roman = toRoman(idx + 1);
-        const isActive = t.id === selectedDailyId;
+      container.innerHTML = filtered.map(t => {
         const subs = t.subtasks || [];
         const subsDone = subs.filter(s => s.done).length;
+        const pct = subs.length ? Math.round((subsDone / subs.length) * 100) : 0;
 
         return `
-          <div onclick="selectDailyChapter(${t.id})" class="cursor-pointer flex items-center gap-3 p-3 rounded-xl transition ${isActive ? 'tome-panel border-amber-400/60 shadow-lg' : 'hover:bg-white/5 border border-transparent'}">
-            <div class="w-10 h-10 rounded-full flex items-center justify-center font-dnd font-bold text-xs shrink-0 roman-medallion ${isActive ? 'active' : ''}">
-              ${roman}
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2">
-                <span class="text-[10px] font-dnd tracking-widest uppercase ${isActive ? 'text-amber-400' : 'text-stone-500'}">Capítulo ${idx + 1}</span>
-                ${t.done ? '<span class="text-[9px] uppercase px-1.5 py-0.2 rounded bg-emerald-900/60 text-emerald-300 border border-emerald-500/30 font-dnd">Concluída</span>' : ''}
+          <div class="gold-panel rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${t.done ? 'opacity-65' : ''}">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3 flex-1">
+                <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleDaily(${t.id})" class="mt-1 w-4 h-4 accent-amber-500 rounded cursor-pointer" />
+                <div class="flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h4 class="font-display font-bold text-sm sm:text-base ${t.done ? 'line-through text-stone-500' : 'text-amber-100'}">${escapeHtml(t.title)}</h4>
+                    <span class="text-[10px] font-display uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/25">${escapeHtml(t.period)}</span>
+                    ${t.time ? `<span class="text-xs font-mono text-stone-400">às ${escapeHtml(t.time)}</span>` : ''}
+                  </div>
+                  ${t.description ? `<p class="font-serif text-sm sm:text-base text-stone-300 mt-1.5 whitespace-pre-line leading-relaxed">${escapeHtml(t.description)}</p>` : ''}
+                </div>
               </div>
-              <p class="font-dnd font-bold text-xs sm:text-sm truncate ${t.done ? 'line-through text-stone-500' : (isActive ? 'text-amber-200' : 'text-stone-300')}">
-                ${escapeHtml(t.title)}
-              </p>
-              <p class="text-[11px] font-lore italic text-stone-400">
-                ${escapeHtml(t.period)} ${t.time ? `• ${escapeHtml(t.time)}` : ''} ${subs.length ? `• ${subsDone}/${subs.length} etapas` : ''}
-              </p>
+
+              <div class="flex items-center gap-1">
+                <button onclick="openEditDaily(${t.id})" title="Editar" class="text-stone-400 hover:text-amber-300 p-1.5 rounded-lg hover:bg-white/5"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                <button onclick="deleteDaily(${t.id})" title="Excluir" class="text-stone-400 hover:text-rose-400 p-1.5 rounded-lg hover:bg-white/5"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </div>
             </div>
+
+            <!-- Subtarefas -->
+            <div class="pl-7 space-y-2 border-t border-stone-800/80 pt-2.5">
+              ${subs.length ? `
+                <div class="flex items-center gap-2 text-[11px] text-stone-400">
+                  <div class="flex-1 h-1.5 bg-stone-900 rounded-full overflow-hidden">
+                    <div class="h-full bg-amber-400 transition-all duration-300" style="width: ${pct}%"></div>
+                  </div>
+                  <span class="font-mono">${subsDone}/${subs.length}</span>
+                </div>
+                <div class="space-y-1.5">
+                  ${subs.map(s => `
+                    <div class="flex items-center justify-between gap-2 gold-subcard px-3 py-1.5 rounded-lg">
+                      <label class="flex items-center gap-2 text-xs cursor-pointer flex-1">
+                        <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleDailySubtask(${t.id}, ${s.id})" class="accent-amber-500 rounded" />
+                        <span class="${s.done ? 'line-through text-stone-500' : 'text-stone-200'}">${escapeHtml(s.text)}</span>
+                      </label>
+                      <button onclick="deleteDailySubtask(${t.id}, ${s.id})" class="text-stone-500 hover:text-rose-400 text-xs px-1">×</button>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              <form onsubmit="addDailySubtask(event, ${t.id})" class="flex items-center gap-2">
+                <input id="daily-sub-input-${t.id}" type="text" placeholder="+ Adicionar subtarefa..." class="flex-1 bg-[#0d0b09] border border-stone-800 rounded-lg px-2.5 py-1.5 text-xs text-stone-200 focus:border-amber-500/60 focus:outline-none" />
+                <button type="submit" class="text-xs px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/25 font-display">Add</button>
+              </form>
+            </div>
+
+            ${t.author ? `<div class="pl-7 text-[10px] font-serif italic text-stone-500">Criado por ${escapeHtml(t.author)}</div>` : ''}
           </div>
         `;
       }).join('');
 
-      // Renderiza Página Aberta do Pergaminho
-      const activeIdx = state.dailyTasks.findIndex(t => t.id === selectedDailyId);
-      const active = state.dailyTasks[activeIdx];
-      const romanTitle = toRoman(activeIdx + 1);
-      const subs = active.subtasks || [];
-      const subsDone = subs.filter(s => s.done).length;
-      const pct = subs.length ? Math.round((subsDone / subs.length) * 100) : (active.done ? 100 : 0);
-
-      const descText = active.description || 'Nenhuma descrição detalhada foi registrada para este capítulo. Use o botão de editar para acrescentar notas ou adicione etapas abaixo.';
-      const firstChar = descText.charAt(0);
-      const restText = descText.slice(1);
-
-      bookEl.innerHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
-          <!-- Página Esquerda do Livro: Título Romano, Selo & Etapas -->
-          <div class="md:col-span-5 flex flex-col justify-between space-y-4 border-b md:border-b-0 border-[#b59b6d]/50 pb-4 md:pb-0 md:pr-2">
-            <div class="text-center space-y-1">
-              <span class="font-dnd text-[10px] tracking-[0.25em] text-[#7a5c38] uppercase block">Capítulo</span>
-              <div class="font-dnd font-black text-4xl sm:text-5xl text-[#8f1d21] tracking-wider">${romanTitle}</div>
-              <span class="font-dnd text-[11px] tracking-widest text-[#6e5435] uppercase block pt-1">${escapeHtml(active.period)}</span>
-              <h3 class="font-dnd font-bold text-base sm:text-lg text-[#261d13] uppercase leading-snug pt-1">${escapeHtml(active.title)}</h3>
-              ${active.time ? `<span class="inline-block font-mono text-xs text-[#6e5435] bg-[#d8c7a6] px-2.5 py-0.5 rounded border border-[#b59b6d]">Horário: ${escapeHtml(active.time)}</span>` : ''}
-            </div>
-
-            <!-- Etapas / Subtarefas como Selos de Pergaminho -->
-            <div class="space-y-2 pt-2 border-t border-[#b59b6d]/60">
-              <div class="flex items-center justify-between text-[10px] font-dnd tracking-widest uppercase text-[#6e5435]">
-                <span>Etapas da Quest</span>
-                <span class="font-mono font-bold">${subsDone}/${subs.length}</span>
-              </div>
-              <div class="w-full h-1.5 bg-[#cbb894] rounded-full overflow-hidden">
-                <div class="h-full bg-[#8f1d21] transition-all duration-300" style="width: ${pct}%"></div>
-              </div>
-
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                ${subs.map(s => `
-                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-lore border transition ${s.done ? 'bg-[#8f1d21]/15 border-[#8f1d21]/40 text-[#5c1013] line-through' : 'bg-[#f6efe0] border-[#a88d5e] text-[#261d13] shadow-sm'}">
-                    <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleDailySubtask(${active.id}, ${s.id})" class="accent-[#8f1d21] cursor-pointer" />
-                    <span>${escapeHtml(s.text)}</span>
-                    <button onclick="deleteDailySubtask(${active.id}, ${s.id})" class="text-[#8f1d21] hover:font-bold ml-0.5">×</button>
-                  </div>
-                `).join('')}
-              </div>
-
-              <form onsubmit="addDailySubtask(event, ${active.id})" class="flex items-center gap-1.5 pt-1">
-                <input id="daily-sub-input-${active.id}" type="text" placeholder="+ Nova subtarefa..." class="flex-1 bg-[#f6efe0]/90 border border-[#b59b6d] rounded-lg px-2.5 py-1 text-xs text-[#261d13] placeholder:text-[#8c7352] focus:outline-none focus:border-[#8f1d21]" />
-                <button type="submit" class="px-2.5 py-1 rounded-lg bg-[#8f1d21] text-[#f4df9e] font-dnd text-[11px] font-bold">Add</button>
-              </form>
-            </div>
-          </div>
-
-          <!-- Página Direita do Livro: Relato com Letra Capitular + Ações -->
-          <div class="md:col-span-7 flex flex-col justify-between space-y-5 md:pl-3">
-            <div>
-              <p class="font-lore text-base sm:text-lg leading-relaxed text-[#261d13] whitespace-pre-line">
-                <span class="drop-cap">${escapeHtml(firstChar)}</span>${escapeHtml(restText)}
-              </p>
-            </div>
-
-            <div class="pt-4 border-t border-[#b59b6d]/60 flex flex-wrap items-center justify-between gap-2">
-              <button onclick="toggleDaily(${active.id})" class="flex items-center gap-2 px-4 py-2 rounded-lg font-dnd text-xs font-bold tracking-wider uppercase transition shadow ${active.done ? 'bg-emerald-800 text-emerald-100' : 'bg-[#8f1d21] hover:bg-[#731518] text-[#f4df9e]'}">
-                <i data-lucide="${active.done ? 'check-circle-2' : 'sword'}" class="w-4 h-4"></i>
-                <span>${active.done ? 'Quest Concluída' : 'Concluir Quest (+25 XP)'}</span>
-              </button>
-
-              <div class="flex items-center gap-1.5">
-                <button onclick="openEditDaily(${active.id})" class="px-3 py-1.5 rounded-lg bg-[#d8c7a6] hover:bg-[#cbb790] text-[#3b2814] border border-[#b59b6d] font-dnd text-xs">
-                  Editar
-                </button>
-                <button onclick="deleteDaily(${active.id})" class="p-1.5 rounded-lg bg-[#d8c7a6] hover:bg-rose-900/20 text-[#8f1d21] border border-[#b59b6d]" title="Excluir Quest">
-                  <i data-lucide="trash-2" class="w-4 h-4"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-
       lucide.createIcons();
     }
 
-    // ==================== 2. JORNADA & NÃO CONCLUÍDAS (LINHA DO TEMPO VERTICAL — IMAGEM 3) ====================
+    // ==================== 2. ATIVIDADES NÃO CONCLUÍDAS ====================
     function addPending(e) {
       e.preventDefault();
       state.pending.unshift({
@@ -1640,6 +1698,7 @@
         cost: parseFloat(document.getElementById('pen-cost').value) || 0,
         details: document.getElementById('pen-details').value.trim(),
         done: false,
+        author: localProfile.name,
         subtasks: []
       });
       e.target.reset();
@@ -1651,8 +1710,7 @@
       const p = state.pending.find(x => x.id === id);
       if (!p) return;
       p.done = !p.done;
-      if (p.done) grantXP(50);
-      else saveState();
+      saveState();
       renderPending();
     }
 
@@ -1676,8 +1734,7 @@
       const sub = p.subtasks.find(s => s.id === subId);
       if (sub) {
         sub.done = !sub.done;
-        if (sub.done) grantXP(15);
-        else saveState();
+        saveState();
         renderPending();
       }
     }
@@ -1693,7 +1750,7 @@
     function openEditPending(id) {
       const p = state.pending.find(x => x.id === id);
       if (!p) return;
-      openEditModal('Editar Marco da Jornada', `
+      openEditModal('Editar Atividade', `
         <div class="space-y-3">
           <div>
             <label class="text-xs text-stone-400">Título</label>
@@ -1701,15 +1758,15 @@
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="text-xs text-stone-400">Rank</label>
+              <label class="text-xs text-stone-400">Prioridade</label>
               <select id="ed-p-prio" class="w-full mt-1 bg-[#0d0b09] border border-stone-700 rounded-lg px-3 py-2 text-sm text-white">
-                <option value="Alta" ${p.priority === 'Alta' ? 'selected' : ''}>Rank S • Urgente</option>
-                <option value="Média" ${p.priority === 'Média' ? 'selected' : ''}>Rank A • Importante</option>
-                <option value="Baixa" ${p.priority === 'Baixa' ? 'selected' : ''}>Rank B • Secundária</option>
+                <option value="Alta" ${p.priority === 'Alta' ? 'selected' : ''}>Alta</option>
+                <option value="Média" ${p.priority === 'Média' ? 'selected' : ''}>Média</option>
+                <option value="Baixa" ${p.priority === 'Baixa' ? 'selected' : ''}>Baixa</option>
               </select>
             </div>
             <div>
-              <label class="text-xs text-stone-400">Ouro Estimado (R$)</label>
+              <label class="text-xs text-stone-400">Custo Estimado (R$)</label>
               <input id="ed-p-cost" type="number" step="0.01" value="${p.cost || 0}" class="w-full mt-1 bg-[#0d0b09] border border-stone-700 rounded-lg px-3 py-2 text-sm text-white" />
             </div>
           </div>
@@ -1717,7 +1774,7 @@
             <label class="text-xs text-stone-400">Descrição Detalhada</label>
             <textarea id="ed-p-details" rows="3" class="w-full mt-1 bg-[#0d0b09] border border-stone-700 rounded-lg px-3 py-2 text-sm text-white">${escapeHtml(p.details || '')}</textarea>
           </div>
-          <button onclick="saveEditPending(${id})" class="w-full bg-amber-500 hover:bg-amber-400 text-stone-950 font-dnd font-bold py-2.5 rounded-lg text-xs tracking-wider uppercase">Salvar</button>
+          <button onclick="saveEditPending(${id})" class="w-full bg-amber-500 hover:bg-amber-400 text-stone-950 font-display font-bold py-2.5 rounded-lg text-xs tracking-wider uppercase">Salvar</button>
         </div>
       `);
     }
@@ -1741,112 +1798,89 @@
     }
 
     function renderPending() {
-      const container = document.getElementById('pending-timeline');
-      if (!state.pending.length) {
-        container.innerHTML = `<p class="text-center font-lore italic text-stone-500 py-8">Nenhum marco pendente na jornada.</p>`;
+      const container = document.getElementById('pending-list');
+      const filter = document.getElementById('pending-filter')?.value || 'all';
+      const filtered = state.pending.filter(p => {
+        if (filter === 'open') return !p.done;
+        if (filter === 'done') return p.done;
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="col-span-full gold-panel rounded-xl p-8 text-center font-serif italic text-stone-500">Nenhuma atividade encontrada neste filtro.</div>`;
         return;
       }
 
       const prioMap = {
-        'Alta': { label: 'Rank S • Urgente', cls: 'bg-[#8f1d21]/40 text-rose-200 border-rose-500/40' },
-        'Média': { label: 'Rank A • Importante', cls: 'bg-amber-500/15 text-amber-200 border-amber-500/35' },
-        'Baixa': { label: 'Rank B • Secundária', cls: 'bg-sky-500/15 text-sky-200 border-sky-500/35' }
+        'Alta': { label: 'Prioridade Alta', cls: 'bg-rose-950/60 text-rose-200 border-rose-500/35' },
+        'Média': { label: 'Prioridade Média', cls: 'bg-amber-500/15 text-amber-200 border-amber-500/35' },
+        'Baixa': { label: 'Prioridade Baixa', cls: 'bg-sky-500/15 text-sky-200 border-sky-500/35' }
       };
 
-      const total = state.pending.length;
-
-      const itemsHtml = state.pending.map((p, index) => {
-        const number = total - index;
-        const isLeft = index % 2 === 1;
+      container.innerHTML = filtered.map(p => {
         const subs = p.subtasks || [];
         const subsDone = subs.filter(s => s.done).length;
+        const pct = subs.length ? Math.round((subsDone / subs.length) * 100) : 0;
         const badge = prioMap[p.priority] || prioMap['Média'];
 
-        const cardHtml = `
-          <div class="tome-panel filigree-box rounded-xl p-4 sm:p-5 space-y-3 ${p.done ? 'opacity-65' : ''}">
-            <svg class="filigree-corner filigree-tl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V4a2 2 0 0 1 2-2h8M2 7h5v5M7 2v5"/></svg>
-            <svg class="filigree-corner filigree-tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V4a2 2 0 0 1 2-2h8M2 7h5v5M7 2v5"/></svg>
-
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[10px] font-dnd px-2 py-0.5 rounded border ${badge.cls}">${badge.label}</span>
-                ${!p.done && index === 0 ? '<span class="text-[10px] font-dnd px-2 py-0.5 rounded bg-[#8f1d21] text-amber-200">Parada Atual</span>' : ''}
-                ${p.cost > 0 ? `<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-950/70 text-emerald-300 border border-emerald-500/30">${formatBRL(p.cost)}</span>` : ''}
+        return `
+          <div class="gold-panel rounded-xl p-5 flex flex-col justify-between gap-3 ${p.done ? 'opacity-65' : ''}">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3 flex-1">
+                <input type="checkbox" ${p.done ? 'checked' : ''} onchange="togglePending(${p.id})" class="mt-1 w-4 h-4 accent-amber-500 cursor-pointer" />
+                <div class="flex-1">
+                  <h4 class="font-display font-bold text-sm sm:text-base ${p.done ? 'line-through text-stone-500' : 'text-amber-100'}">${escapeHtml(p.title)}</h4>
+                  <div class="flex flex-wrap gap-2 mt-1.5">
+                    <span class="text-[10px] font-display uppercase px-2 py-0.5 rounded border ${badge.cls}">${badge.label}</span>
+                    ${p.cost > 0 ? `<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-300 border border-emerald-500/30">Est.: ${formatBRL(p.cost)}</span>` : ''}
+                  </div>
+                  ${p.details ? `<p class="font-serif text-sm sm:text-base text-stone-300 mt-2 whitespace-pre-line leading-relaxed">${escapeHtml(p.details)}</p>` : ''}
+                </div>
               </div>
+
               <div class="flex items-center gap-1">
-                <button onclick="openEditPending(${p.id})" class="text-stone-400 hover:text-amber-300 p-1"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                <button onclick="deletePending(${p.id})" class="text-stone-400 hover:text-rose-400 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                <button onclick="openEditPending(${p.id})" title="Editar" class="text-stone-400 hover:text-amber-300 p-1"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                <button onclick="deletePending(${p.id})" title="Excluir" class="text-stone-400 hover:text-rose-400 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
               </div>
             </div>
 
-            <div>
-              <h4 class="font-dnd font-bold text-base uppercase tracking-wide ${p.done ? 'line-through text-stone-500' : 'text-amber-200'}">${escapeHtml(p.title)}</h4>
-              ${p.details ? `<p class="font-lore text-sm text-stone-300 mt-1.5 leading-relaxed whitespace-pre-line">${escapeHtml(p.details)}</p>` : ''}
-            </div>
-
-            <!-- Subtarefas da Pendência -->
-            <div class="space-y-2 border-t border-stone-800/80 pt-2.5">
+            <!-- Subtarefas -->
+            <div class="pl-7 space-y-2 border-t border-stone-800/80 pt-2.5">
               ${subs.length ? `
-                <div class="space-y-1">
+                <div class="flex items-center gap-2 text-[11px] text-stone-400">
+                  <div class="flex-1 h-1.5 bg-stone-900 rounded-full overflow-hidden">
+                    <div class="h-full bg-amber-400 transition-all duration-300" style="width: ${pct}%"></div>
+                  </div>
+                  <span class="font-mono">${subsDone}/${subs.length}</span>
+                </div>
+                <div class="space-y-1.5">
                   ${subs.map(s => `
-                    <div class="flex items-center justify-between gap-2 bg-[#0d0b09]/80 px-2.5 py-1 rounded border border-stone-800/90">
-                      <label class="flex items-center gap-2 text-xs font-lore cursor-pointer flex-1">
-                        <input type="checkbox" ${s.done ? 'checked' : ''} onchange="togglePendingSubtask(${p.id}, ${s.id})" class="accent-amber-500" />
+                    <div class="flex items-center justify-between gap-2 gold-subcard px-3 py-1.5 rounded-lg">
+                      <label class="flex items-center gap-2 text-xs cursor-pointer flex-1">
+                        <input type="checkbox" ${s.done ? 'checked' : ''} onchange="togglePendingSubtask(${p.id}, ${s.id})" class="accent-amber-500 rounded" />
                         <span class="${s.done ? 'line-through text-stone-500' : 'text-stone-200'}">${escapeHtml(s.text)}</span>
                       </label>
-                      <button onclick="deletePendingSubtask(${p.id}, ${s.id})" class="text-stone-500 hover:text-rose-400 text-xs">×</button>
+                      <button onclick="deletePendingSubtask(${p.id}, ${s.id})" class="text-stone-500 hover:text-rose-400 text-xs px-1">×</button>
                     </div>
                   `).join('')}
                 </div>
               ` : ''}
 
-              <form onsubmit="addPendingSubtask(event, ${p.id})" class="flex items-center gap-1.5">
-                <input id="pen-sub-input-${p.id}" type="text" placeholder="+ Nova etapa..." class="flex-1 bg-[#0d0b09] border border-stone-800 rounded px-2.5 py-1 text-xs text-stone-200 focus:border-amber-500/60 focus:outline-none" />
-                <button type="submit" class="px-2.5 py-1 rounded bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-dnd text-[10px]">Add</button>
+              <form onsubmit="addPendingSubtask(event, ${p.id})" class="flex items-center gap-2">
+                <input id="pen-sub-input-${p.id}" type="text" placeholder="+ Adicionar subtarefa..." class="flex-1 bg-[#0d0b09] border border-stone-800 rounded-lg px-2.5 py-1.5 text-xs text-stone-200 focus:border-amber-500/60 focus:outline-none" />
+                <button type="submit" class="text-xs px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/25 font-display">Add</button>
               </form>
             </div>
 
-            <div class="flex items-center justify-between pt-1">
-              <span class="font-lore italic text-xs text-stone-500">${subs.length ? `${subsDone} de ${subs.length} etapas concluídas` : 'Marco individual'}</span>
-              <button onclick="togglePending(${p.id})" class="px-3 py-1 rounded-lg bg-[#1d1812] hover:bg-amber-500/20 text-amber-200 border border-amber-500/35 font-dnd text-[11px] tracking-wider transition">
-                ${p.done ? '✓ Concluído' : 'Concluir Marco →'}
-              </button>
-            </div>
-          </div>
-        `;
-
-        return `
-          <div class="relative grid grid-cols-1 md:grid-cols-12 items-center gap-4 mb-8">
-            <!-- Lado Esquerdo -->
-            <div class="md:col-span-5 ${isLeft ? 'md:order-1' : 'hidden md:block md:order-1'}">
-              ${isLeft ? cardHtml : ''}
-            </div>
-
-            <!-- Medalhão Central -->
-            <div class="md:col-span-2 md:order-2 flex justify-center relative z-10">
-              <div class="w-11 h-11 rounded-full flex items-center justify-center font-dnd font-black text-sm roman-medallion ${!p.done && index === 0 ? 'active' : ''}">
-                ${number}
-              </div>
-            </div>
-
-            <!-- Lado Direito -->
-            <div class="md:col-span-5 ${!isLeft ? 'md:order-3' : 'md:hidden md:order-3'}">
-              ${!isLeft ? cardHtml : cardHtml}
-            </div>
+            ${p.author ? `<div class="pl-7 text-[10px] font-serif italic text-stone-500">Registrado por ${escapeHtml(p.author)}</div>` : ''}
           </div>
         `;
       }).join('');
 
-      container.innerHTML = `
-        <!-- Eixo Vertical Dourado -->
-        <div class="hidden md:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-0.5 bg-gradient-to-b from-amber-500/60 via-amber-500/25 to-transparent"></div>
-        ${itemsHtml}
-      `;
-
       lucide.createIcons();
     }
 
-    // ==================== 3. SAÚDE & VITALIDADE ====================
+    // ==================== 3. SAÚDE ====================
     function addDoctor(e) {
       e.preventDefault();
       state.doctors.push({
@@ -1879,10 +1913,7 @@
     }
     function toggleMed(id) {
       const m = state.meds.find(x => x.id === id);
-      if (!m) return;
-      m.taken = !m.taken;
-      if (m.taken) grantXP(15); else saveState();
-      renderHealth();
+      if (m) { m.taken = !m.taken; saveState(); renderHealth(); }
     }
     function resetMeds() { state.meds.forEach(m => m.taken = false); saveState(); renderHealth(); }
     function deleteMed(id) { state.meds = state.meds.filter(x => x.id !== id); saveState(); renderHealth(); }
@@ -1902,10 +1933,7 @@
     }
     function toggleWorkout(id) {
       const w = state.workouts.find(x => x.id === id);
-      if (!w) return;
-      w.done = !w.done;
-      if (w.done) grantXP(40); else saveState();
-      renderHealth();
+      if (w) { w.done = !w.done; saveState(); renderHealth(); }
     }
     function resetWorkouts() { state.workouts.forEach(w => w.done = false); saveState(); renderHealth(); }
     function deleteWorkout(id) { state.workouts = state.workouts.filter(x => x.id !== id); saveState(); renderHealth(); }
@@ -1913,21 +1941,21 @@
     function renderHealth() {
       document.getElementById('doctors-list').innerHTML = state.doctors.length
         ? state.doctors.map(d => `
-          <div class="bg-[#0d0b09]/90 border border-stone-800 rounded-lg p-3 flex justify-between items-start gap-2">
+          <div class="gold-subcard rounded-lg p-3 flex justify-between items-start gap-2">
             <div>
-              <span class="text-[10px] font-dnd uppercase text-sky-300">${escapeHtml(d.specialty)}</span>
+              <span class="text-[10px] font-display uppercase text-sky-300">${escapeHtml(d.specialty)}</span>
               <p class="text-sm font-semibold text-amber-100">${escapeHtml(d.name)}</p>
               <p class="text-xs font-mono text-stone-400">${formatDateBR(d.date)} às ${escapeHtml(d.time)}</p>
-              ${d.notes ? `<p class="font-lore italic text-xs text-stone-400 mt-1">${escapeHtml(d.notes)}</p>` : ''}
+              ${d.notes ? `<p class="font-serif italic text-xs text-stone-400 mt-1">${escapeHtml(d.notes)}</p>` : ''}
             </div>
             <button onclick="deleteDoctor(${d.id})" class="text-stone-500 hover:text-rose-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
           </div>
         `).join('')
-        : `<p class="font-lore italic text-xs text-stone-500 text-center py-3">Nenhuma consulta agendada.</p>`;
+        : `<p class="font-serif italic text-xs text-stone-500 text-center py-3">Nenhuma consulta agendada.</p>`;
 
       document.getElementById('meds-list').innerHTML = state.meds.length
         ? state.meds.map(m => `
-          <div class="bg-[#0d0b09]/90 border border-stone-800 rounded-lg p-3 flex justify-between items-center gap-2 ${m.taken ? 'opacity-60' : ''}">
+          <div class="gold-subcard rounded-lg p-3 flex justify-between items-center gap-2 ${m.taken ? 'opacity-60' : ''}">
             <div class="flex items-center gap-2.5 cursor-pointer flex-1" onclick="toggleMed(${m.id})">
               <input type="checkbox" ${m.taken ? 'checked' : ''} class="w-4 h-4 accent-amber-500" />
               <div>
@@ -1938,27 +1966,27 @@
             <button onclick="deleteMed(${m.id})" class="text-stone-500 hover:text-rose-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
           </div>
         `).join('')
-        : `<p class="font-lore italic text-xs text-stone-500 text-center py-3">Nenhum remédio cadastrado.</p>`;
+        : `<p class="font-serif italic text-xs text-stone-500 text-center py-3">Nenhum remédio cadastrado.</p>`;
 
       document.getElementById('workouts-list').innerHTML = state.workouts.length
         ? state.workouts.map(w => `
-          <div class="bg-[#0d0b09]/90 border border-stone-800 rounded-lg p-3 flex justify-between items-center gap-2 ${w.done ? 'opacity-60' : ''}">
+          <div class="gold-subcard rounded-lg p-3 flex justify-between items-center gap-2 ${w.done ? 'opacity-60' : ''}">
             <div class="flex items-center gap-2.5 cursor-pointer flex-1" onclick="toggleWorkout(${w.id})">
               <input type="checkbox" ${w.done ? 'checked' : ''} class="w-4 h-4 accent-emerald-500" />
               <div>
-                <p class="text-sm font-semibold text-amber-100"><span class="text-emerald-400 font-dnd text-xs">${escapeHtml(w.day)}:</span> ${escapeHtml(w.sport)}</p>
-                <p class="font-lore italic text-xs text-stone-400">${escapeHtml(w.details)}</p>
+                <p class="text-sm font-semibold text-amber-100"><span class="text-emerald-400 font-display text-xs">${escapeHtml(w.day)}:</span> ${escapeHtml(w.sport)}</p>
+                <p class="font-serif italic text-xs text-stone-400">${escapeHtml(w.details)}</p>
               </div>
             </div>
             <button onclick="deleteWorkout(${w.id})" class="text-stone-500 hover:text-rose-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
           </div>
         `).join('')
-        : `<p class="font-lore italic text-xs text-stone-500 text-center py-3">Nenhum treino cadastrado.</p>`;
+        : `<p class="font-serif italic text-xs text-stone-500 text-center py-3">Nenhum treino cadastrado.</p>`;
 
       lucide.createIcons();
     }
 
-    // ==================== 4. TAVERNA & LAZER ====================
+    // ==================== 4. LAZER ====================
     function addLeisure(e) {
       e.preventDefault();
       state.leisure.unshift({
@@ -1973,11 +2001,11 @@
       renderLeisure();
     }
     function cycleLeisureStatus(id) {
-      const order = ['Na fila', 'Em andamento', 'Concluído'];
+      const order = ['Quero fazer', 'Em andamento', 'Concluído'];
       const item = state.leisure.find(x => x.id === id);
       if (item) {
         item.status = order[(order.indexOf(item.status) + 1) % order.length];
-        if (item.status === 'Concluído') grantXP(15); else saveState();
+        saveState();
         renderLeisure();
       }
     }
@@ -1986,26 +2014,25 @@
     function renderLeisure() {
       const container = document.getElementById('leisure-list');
       if (!state.leisure.length) {
-        container.innerHTML = `<p class="col-span-full font-lore italic text-sm text-stone-500 text-center py-8">Nenhum item na taverna ainda.</p>`;
+        container.innerHTML = `<p class="col-span-full font-serif italic text-sm text-stone-500 text-center py-8">Nenhum item de lazer adicionado ainda.</p>`;
         return;
       }
       const badgeColor = {
-        'Na fila': 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        'Quero fazer': 'bg-amber-500/15 text-amber-300 border-amber-500/30',
         'Em andamento': 'bg-sky-500/15 text-sky-300 border-sky-500/30',
         'Concluído': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
       };
       container.innerHTML = state.leisure.map(l => `
-        <div class="tome-panel filigree-box rounded-xl p-4 flex flex-col justify-between gap-3">
-          <svg class="filigree-corner filigree-tl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V4a2 2 0 0 1 2-2h8M2 7h5v5M7 2v5"/></svg>
+        <div class="gold-panel rounded-xl p-4 flex flex-col justify-between gap-3">
           <div class="flex justify-between items-start gap-2">
             <div>
-              <span class="text-[10px] font-dnd uppercase tracking-wider text-amber-400">${escapeHtml(l.cat)}</span>
-              <h4 class="font-dnd font-bold text-sm text-amber-100 mt-0.5">${escapeHtml(l.title)}</h4>
-              ${l.desc ? `<p class="font-lore italic text-sm text-stone-400 mt-1">${escapeHtml(l.desc)}</p>` : ''}
+              <span class="text-[10px] font-display uppercase tracking-wider text-amber-400">${escapeHtml(l.cat)}</span>
+              <h4 class="font-display font-bold text-sm text-amber-100 mt-0.5">${escapeHtml(l.title)}</h4>
+              ${l.desc ? `<p class="font-serif italic text-sm text-stone-400 mt-1">${escapeHtml(l.desc)}</p>` : ''}
             </div>
             <button onclick="deleteLeisure(${l.id})" class="text-stone-500 hover:text-rose-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
           </div>
-          <button onclick="cycleLeisureStatus(${l.id})" class="self-start text-[11px] font-dnd px-2.5 py-0.5 rounded-full border ${badgeColor[l.status] || badgeColor['Na fila']}">
+          <button onclick="cycleLeisureStatus(${l.id})" title="Clique para alternar o status" class="self-start text-[11px] font-display px-2.5 py-0.5 rounded-full border ${badgeColor[l.status] || badgeColor['Quero fazer']}">
             ${escapeHtml(l.status)}
           </button>
         </div>
@@ -2026,7 +2053,8 @@
         id: Date.now(), type: 'income',
         desc: document.getElementById('inc-desc').value.trim(),
         amount: parseFloat(document.getElementById('inc-amount').value),
-        date: document.getElementById('inc-date').value
+        date: document.getElementById('inc-date').value,
+        author: localProfile.name
       });
       e.target.reset(); setDefaultDates(); saveState(); renderFinance();
     }
@@ -2041,7 +2069,8 @@
         category: document.getElementById('exp-category').value,
         payment,
         installments: payment === 'Cartão de Crédito' ? parseInt(document.getElementById('exp-installments').value) : 1,
-        date: document.getElementById('exp-date').value
+        date: document.getElementById('exp-date').value,
+        author: localProfile.name
       });
       e.target.reset(); toggleInstallments(); setDefaultDates(); saveState(); renderFinance();
     }
@@ -2079,7 +2108,7 @@
               <div class="flex items-center justify-between bg-black/50 border border-stone-800 rounded-xl px-4 py-3">
                 <div>
                   <p class="text-sm font-semibold text-emerald-300">${escapeHtml(item.desc)}</p>
-                  <p class="text-xs text-stone-400">Entrada • ${formatDateBR(item.date)}</p>
+                  <p class="text-xs text-stone-400">Entrada • ${formatDateBR(item.date)} ${item.author ? `• ${escapeHtml(item.author)}` : ''}</p>
                 </div>
                 <div class="flex items-center gap-3">
                   <span class="text-sm font-mono font-bold text-emerald-300">+ ${formatBRL(item.amount)}</span>
@@ -2637,25 +2666,30 @@
 
     // ==================== HUD & PARTÍCULAS ====================
     function updateHUD() {
-      document.getElementById('top-hero-name').textContent = state.hero.name.toUpperCase();
-      document.getElementById('top-hero-lvl').textContent = `NV ${state.hero.level}`;
-      document.getElementById('hud-hero-title').textContent = `CRÔNICAS DE ${state.hero.name.toUpperCase()} • ${state.hero.charClass.toUpperCase()}`;
+      document.getElementById('top-user-name').textContent = localProfile.name;
+      document.getElementById('user-avatar-dot').style.background = localProfile.color;
+      document.getElementById('welcome-title').textContent = `Central Pessoal • ${localProfile.name}`;
 
-      const xpNeeded = state.hero.level * 100;
-      const xpPct = Math.min(100, Math.round((state.hero.xp / xpNeeded) * 100));
-      document.getElementById('hero-xp-big').textContent = state.hero.xp;
-      document.getElementById('hero-xp-max').textContent = ` / ${xpNeeded} XP`;
-      document.getElementById('hero-xp-bar').style.width = `${xpPct}%`;
-
+      const totalDaily = state.dailyTasks.length;
       const doneDaily = state.dailyTasks.filter(t => t.done).length;
-      document.getElementById('hud-quests').textContent = `${doneDaily}/${state.dailyTasks.length}`;
+      const pct = totalDaily ? Math.round((doneDaily / totalDaily) * 100) : 0;
+
+      document.getElementById('hud-daily').textContent = `${doneDaily} / ${totalDaily}`;
+      document.getElementById('daily-progress-pct').textContent = `${pct}%`;
+      document.getElementById('daily-progress-bar').style.width = `${pct}%`;
 
       const totalInc = state.incomes.reduce((a, b) => a + b.amount, 0);
       const totalExp = state.expenses.reduce((a, b) => a + b.cost, 0);
-      document.getElementById('hud-gold').textContent = formatBRL(totalInc - totalExp);
+      const bal = totalInc - totalExp;
+      const balEl = document.getElementById('hud-balance');
+      balEl.textContent = formatBRL(bal);
+      balEl.className = `font-mono text-sm ${bal >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
 
       const openPending = state.pending.filter(p => !p.done).length;
       document.getElementById('hud-pending').textContent = openPending;
+
+      const openStudy = state.studyTasks.filter(s => !s.done).length;
+      document.getElementById('hud-study').textContent = openStudy;
     }
 
     function setDefaultDates() {
@@ -2686,19 +2720,19 @@
 
       window.addEventListener('resize', () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
 
-      const particles = Array.from({ length: 34 }, () => ({
+      const particles = Array.from({ length: 28 }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: Math.random() * 1.8 + 0.5,
-        vy: -(Math.random() * 0.35 + 0.1),
-        vx: (Math.random() - 0.5) * 0.2,
-        alpha: Math.random() * 0.55 + 0.15
+        r: Math.random() * 1.6 + 0.4,
+        vy: -(Math.random() * 0.3 + 0.08),
+        vx: (Math.random() - 0.5) * 0.18,
+        alpha: Math.random() * 0.45 + 0.12
       }));
 
       function animate() {
         ctx.clearRect(0, 0, width, height);
-        const colorMap = { dnd: '212, 175, 55', finance: '167, 139, 250', recipes: '251, 146, 60', studies: '34, 211, 238' };
-        const rgb = colorMap[currentThemeMode] || colorMap.dnd;
+        const colorMap = { gold: '212, 175, 55', finance: '167, 139, 250', recipes: '251, 146, 60', studies: '34, 211, 238' };
+        const rgb = colorMap[currentThemeMode] || colorMap.gold;
 
         particles.forEach(p => {
           p.x += p.vx; p.y += p.vy;
@@ -2721,6 +2755,7 @@
     setDefaultDates();
     renderAll();
     initAmbientParticles();
+    startCloudListener();
   </script>
 </body>
 </html>
