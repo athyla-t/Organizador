@@ -57,13 +57,14 @@
     /* ==================== ESTÉTICA OBSIDIANA & OURO ANTIGO (Abas 1 a 4) ==================== */
     .gold-panel {
       position: relative;
-      background: linear-gradient(155deg, rgba(23, 19, 15, 0.94), rgba(13, 11, 9, 0.98));
-      border: 1px solid rgba(212, 175, 55, 0.24);
+      background: linear-gradient(155deg, rgba(23, 19, 15, 0.90), rgba(13, 11, 9, 0.94));
+      border: 1px solid rgba(212, 175, 55, 0.25);
       box-shadow: 0 16px 38px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(240, 215, 140, 0.07);
+      backdrop-filter: blur(12px);
       transition: border-color 0.25s ease, transform 0.2s ease;
     }
     .gold-panel:hover {
-      border-color: rgba(212, 175, 55, 0.44);
+      border-color: rgba(212, 175, 55, 0.45);
     }
 
     .gold-subcard {
@@ -90,14 +91,14 @@
 
     /* ==================== ESTÉTICA MODERNA DISTINTA (Financeiro, Receitas, Estudos) ==================== */
     .modern-panel {
-      background: rgba(16, 19, 28, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(16, 19, 28, 0.80);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.65);
       backdrop-filter: blur(16px);
       transition: border-color 0.25s ease;
     }
     .modern-panel:hover {
-      border-color: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.16);
     }
 
     .blueprint-grid {
@@ -106,9 +107,48 @@
         linear-gradient(to bottom, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
       background-size: 28px 28px;
     }
+
+    /* Temas de Fundo Embutidos */
+    .preset-marble {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(212, 175, 55, 0.18), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(143, 29, 33, 0.22), transparent 50%),
+        repeating-linear-gradient(125deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 18px),
+        linear-gradient(135deg, #16120e 0%, #090807 100%);
+    }
+    .preset-blueprint {
+      background-color: #07131e;
+      background-image:
+        radial-gradient(circle at 75% 20%, rgba(34, 211, 238, 0.16), transparent 50%),
+        linear-gradient(to right, rgba(56, 189, 248, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.09) 1px, transparent 1px),
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+    }
+    .preset-nebula {
+      background:
+        radial-gradient(ellipse at 15% 20%, rgba(139, 92, 246, 0.28), transparent 50%),
+        radial-gradient(ellipse at 85% 75%, rgba(245, 158, 11, 0.22), transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.12), transparent 60%),
+        #090812;
+    }
+    .preset-emerald {
+      background:
+        radial-gradient(circle at 25% 20%, rgba(16, 185, 129, 0.22), transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.15), transparent 50%),
+        linear-gradient(160deg, #071410 0%, #090b0a 100%);
+    }
+    .preset-matte {
+      background: linear-gradient(145deg, #18181b 0%, #09090b 100%);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased relative selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Camadas de Plano de Fundo Personalizável -->
+  <div id="custom-bg-layer" class="fixed inset-0 pointer-events-none z-0 bg-cover bg-center bg-no-repeat transition-all duration-500"></div>
+  <div id="custom-bg-overlay" class="fixed inset-0 pointer-events-none z-0 transition-all duration-300" style="background-color: rgba(11, 10, 9, 0.45);"></div>
 
   <!-- Partículas sutis no fundo -->
   <canvas id="ambient-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
@@ -116,13 +156,18 @@
   <div id="ambient-glow-2" class="fixed bottom-0 right-1/5 w-[460px] h-[460px] rounded-full blur-[130px] pointer-events-none z-0 transition-all duration-700 bg-stone-700/15"></div>
 
   <!-- ==================== CABEÇALHO SUPERIOR ==================== -->
-  <header id="main-header" class="sticky top-0 z-30 border-b border-amber-500/20 bg-[#0d0b09]/90 backdrop-blur-xl transition-colors duration-500">
+  <header id="main-header" class="sticky top-0 z-30 border-b border-amber-500/20 bg-[#0d0b09]/85 backdrop-blur-xl transition-colors duration-500">
     <div class="max-w-7xl mx-auto px-4 pt-3 pb-2.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- Esquerda: Botão Anotações + Status de Sincronização -->
-      <div class="flex items-center gap-2">
-        <button onclick="toggleNotesDrawer()" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#17130f] hover:bg-[#221c16] text-amber-200/90 border border-amber-500/30 text-xs font-display tracking-wider uppercase transition">
+      <!-- Esquerda: Anotações + Personalizar Plano de Fundo + Status Nuvem -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="toggleNotesDrawer()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#17130f] hover:bg-[#221c16] text-amber-200/90 border border-amber-500/30 text-xs font-display tracking-wider uppercase transition">
           <i data-lucide="notebook-pen" class="w-3.5 h-3.5 text-amber-400"></i>
           <span>Anotações</span>
+        </button>
+
+        <button onclick="openBackgroundModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#17130f] hover:bg-[#221c16] text-amber-200/90 border border-amber-500/30 text-xs font-display tracking-wider uppercase transition">
+          <i data-lucide="image" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span>Plano de Fundo</span>
         </button>
 
         <button onclick="openProfileAndSyncModal()" id="sync-status-btn" title="Configurar sincronização na nuvem e compartilhamento" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#17130f] hover:bg-[#221c16] text-stone-300 border border-stone-800 text-xs transition">
@@ -189,12 +234,12 @@
         <!-- Pesquisa Rápida -->
         <div class="w-full max-w-md relative">
           <i data-lucide="search" class="w-4 h-4 text-amber-500/70 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-          <input id="global-search" oninput="handleGlobalSearch()" type="text" placeholder="Pesquisar tarefa, pendência, receita, matéria ou gasto..." class="w-full bg-[#14110d] border border-amber-500/25 focus:border-amber-400/70 rounded-xl pl-10 pr-4 py-2 text-sm font-serif italic text-amber-100 placeholder:text-stone-500 focus:outline-none" />
+          <input id="global-search" oninput="handleGlobalSearch()" type="text" placeholder="Pesquisar tarefa, pendência, receita, matéria ou gasto..." class="w-full bg-[#14110d]/90 border border-amber-500/25 focus:border-amber-400/70 rounded-xl pl-10 pr-4 py-2 text-sm font-serif italic text-amber-100 placeholder:text-stone-500 focus:outline-none backdrop-blur-md" />
           <div id="global-search-results" class="hidden absolute left-0 right-0 mt-1.5 z-40 gold-panel rounded-xl p-3 space-y-1 text-xs shadow-2xl"></div>
         </div>
 
         <!-- Botão de Compartilhar Espaço -->
-        <button onclick="openProfileAndSyncModal()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#17130f] hover:bg-[#221c16] text-amber-200 border border-amber-500/30 text-xs font-display tracking-wider transition">
+        <button onclick="openProfileAndSyncModal()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#17130f]/90 hover:bg-[#221c16] text-amber-200 border border-amber-500/30 text-xs font-display tracking-wider transition backdrop-blur-md">
           <i data-lucide="share-2" class="w-3.5 h-3.5 text-amber-400"></i>
           <span>Perfil & Compartilhar</span>
         </button>
@@ -215,28 +260,26 @@
             <p id="current-date" class="font-serif italic text-sm text-stone-400 capitalize mt-0.5"></p>
           </div>
 
-          <!-- Indicadores Rápidos -->
           <div class="flex flex-wrap items-center gap-2.5 text-xs">
-            <div class="px-3.5 py-2 rounded-lg bg-[#0e0c0a] border border-amber-500/25">
+            <div class="px-3.5 py-2 rounded-lg bg-[#0e0c0a]/90 border border-amber-500/25">
               <span class="text-stone-400 font-serif italic block">Tarefas de Hoje</span>
               <strong id="hud-daily" class="font-mono text-sm text-amber-300">0 / 0</strong>
             </div>
-            <div class="px-3.5 py-2 rounded-lg bg-[#0e0c0a] border border-amber-500/25">
+            <div class="px-3.5 py-2 rounded-lg bg-[#0e0c0a]/90 border border-amber-500/25">
               <span class="text-stone-400 font-serif italic block">Saldo Atual</span>
               <strong id="hud-balance" class="font-mono text-sm text-emerald-400">R$ 0,00</strong>
             </div>
-            <div class="px-3.5 py-2 rounded-lg bg-[#0e0c0a] border border-amber-500/25">
+            <div class="px-3.5 py-2 rounded-lg bg-[#0e0c0a]/90 border border-amber-500/25">
               <span class="text-stone-400 font-serif italic block">Não Concluídas</span>
               <strong id="hud-pending" class="font-mono text-sm text-rose-300">0</strong>
             </div>
-            <div class="px-3.5 py-2 rounded-lg bg-[#0e0c0a] border border-amber-500/25">
+            <div class="px-3.5 py-2 rounded-lg bg-[#0e0c0a]/90 border border-amber-500/25">
               <span class="text-stone-400 font-serif italic block">Estudos Pendentes</span>
               <strong id="hud-study" class="font-mono text-sm text-sky-300">0</strong>
             </div>
           </div>
         </div>
 
-        <!-- Barra de Progresso do Dia -->
         <div class="mt-4 space-y-1">
           <div class="flex justify-between text-[11px] font-mono text-stone-400">
             <span>Progresso das tarefas de hoje</span>
@@ -276,7 +319,6 @@
         </div>
       </div>
 
-      <!-- Formulário Nova Tarefa Diária -->
       <form onsubmit="addDailyTask(event)" class="gold-panel rounded-xl p-4 sm:p-5 space-y-3">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
           <input id="daily-title" type="text" required placeholder="Nome da tarefa (ex: Treinar na academia, Estudar Mecanismos...)" class="md:col-span-6 bg-[#0d0b09] border border-amber-500/25 rounded-lg px-3.5 py-2.5 text-sm text-amber-50 focus:border-amber-400 focus:outline-none" />
@@ -294,7 +336,6 @@
         <textarea id="daily-desc" rows="2" placeholder="Descrição detalhada da tarefa (opcional)..." class="w-full bg-[#0d0b09] border border-amber-500/25 rounded-lg px-3.5 py-2 text-xs text-stone-200 focus:border-amber-400 focus:outline-none"></textarea>
       </form>
 
-      <!-- Lista de Tarefas Diárias com Descrição + Subtarefas -->
       <div id="daily-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
     </section>
 
@@ -350,7 +391,6 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <!-- Médicos e Agendamentos -->
         <div class="gold-panel rounded-xl p-5 space-y-4 border-t-2 border-t-sky-500/60">
           <div class="border-b border-stone-800 pb-2.5">
             <h3 class="font-display font-bold text-sm tracking-wider text-sky-300 uppercase">Médicos & Agendamentos</h3>
@@ -369,7 +409,6 @@
           <div id="doctors-list" class="space-y-2.5 pt-1"></div>
         </div>
 
-        <!-- Remédios e Horários -->
         <div class="gold-panel rounded-xl p-5 space-y-4 border-t-2 border-t-amber-500/70">
           <div class="flex items-center justify-between border-b border-stone-800 pb-2.5">
             <div>
@@ -390,7 +429,6 @@
           <div id="meds-list" class="space-y-2.5 pt-1"></div>
         </div>
 
-        <!-- Rotina de Treino e Esportes -->
         <div class="gold-panel rounded-xl p-5 space-y-4 border-t-2 border-t-emerald-500/60">
           <div class="flex items-center justify-between border-b border-stone-800 pb-2.5">
             <div>
@@ -791,6 +829,117 @@
 
   </main>
 
+  <!-- ==================== MODAL: ESTÚDIO DE PLANO DE FUNDO ==================== -->
+  <div id="bg-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="gold-panel rounded-2xl max-w-xl w-full p-6 space-y-5 my-auto shadow-2xl">
+      <div class="flex items-center justify-between border-b border-amber-500/20 pb-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="image" class="w-5 h-5 text-amber-400"></i>
+          <h3 class="font-display font-bold text-base text-amber-300 uppercase tracking-wider">Personalizar Plano de Fundo</h3>
+        </div>
+        <button onclick="closeBackgroundModal()" class="text-stone-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <!-- 1. Onde aplicar -->
+      <div class="space-y-1.5">
+        <label class="text-xs text-stone-300 font-medium">Aplicar este fundo em:</label>
+        <select id="bg-target-select" onchange="loadBgControlsForTarget()" class="w-full bg-[#0d0b09] border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-sm text-amber-100 focus:outline-none">
+          <option value="global">Todas as abas (Fundo Geral)</option>
+          <option value="diario">Apenas: Tarefas Diárias</option>
+          <option value="pendentes">Apenas: Não Concluídas</option>
+          <option value="saude">Apenas: Saúde</option>
+          <option value="lazer">Apenas: Lazer</option>
+          <option value="financeiro">Apenas: Financeiro</option>
+          <option value="receitas">Apenas: Receitas & Mercado</option>
+          <option value="estudos">Apenas: Estudos & PDFs</option>
+        </select>
+      </div>
+
+      <!-- 2. Temas Artísticos Prontos -->
+      <div class="space-y-2">
+        <label class="text-xs text-stone-300 font-medium block">Estilos prontos (clique para testar na hora):</label>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+          <button type="button" onclick="applyPresetBg('default')" class="p-2.5 rounded-xl bg-[#0b0a09] border border-stone-700 hover:border-amber-400 text-left transition">
+            <span class="block font-semibold text-amber-200">Padrão</span>
+            <span class="text-[10px] text-stone-400">Obsidiana & Ouro</span>
+          </button>
+          <button type="button" onclick="applyPresetBg('preset-marble')" class="p-2.5 rounded-xl preset-marble border border-stone-700 hover:border-amber-400 text-left transition">
+            <span class="block font-semibold text-amber-200">Mármore & Ouro</span>
+            <span class="text-[10px] text-stone-300">Textura diagonal</span>
+          </button>
+          <button type="button" onclick="applyPresetBg('preset-blueprint')" class="p-2.5 rounded-xl preset-blueprint border border-stone-700 hover:border-cyan-400 text-left transition">
+            <span class="block font-semibold text-cyan-200">Blueprint Técnico</span>
+            <span class="text-[10px] text-stone-300">Grade de engenharia</span>
+          </button>
+          <button type="button" onclick="applyPresetBg('preset-nebula')" class="p-2.5 rounded-xl preset-nebula border border-stone-700 hover:border-violet-400 text-left transition">
+            <span class="block font-semibold text-violet-200">Nebulosa Aurora</span>
+            <span class="text-[10px] text-stone-300">Violeta & Dourado</span>
+          </button>
+          <button type="button" onclick="applyPresetBg('preset-emerald')" class="p-2.5 rounded-xl preset-emerald border border-stone-700 hover:border-emerald-400 text-left transition">
+            <span class="block font-semibold text-emerald-200">Esmeralda Noturna</span>
+            <span class="text-[10px] text-stone-300">Verde profundo</span>
+          </button>
+          <button type="button" onclick="applyPresetBg('preset-matte')" class="p-2.5 rounded-xl preset-matte border border-stone-700 hover:border-stone-400 text-left transition">
+            <span class="block font-semibold text-stone-200">Grafite Fosco</span>
+            <span class="text-[10px] text-stone-400">Minimalista</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. Enviar Imagem do Aparelho ou Colar Link -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#0d0b09] border border-stone-800 rounded-xl p-3.5">
+        <div>
+          <label class="text-xs text-stone-300 font-medium block mb-1.5">Enviar foto do PC / Celular:</label>
+          <label class="flex items-center justify-center gap-2 w-full py-2 px-3 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 text-xs font-semibold cursor-pointer transition">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Escolher Imagem
+            <input id="bg-file-input" type="file" accept="image/*" onchange="handleBgFileUpload(event)" class="hidden" />
+          </label>
+        </div>
+
+        <div>
+          <label class="text-xs text-stone-300 font-medium block mb-1.5">Ou colar link de imagem:</label>
+          <div class="flex gap-1.5">
+            <input id="bg-url-input" type="url" placeholder="https://..." class="flex-1 min-w-0 bg-stone-950 border border-stone-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-amber-400 focus:outline-none" />
+            <button type="button" onclick="applyBgUrl()" class="px-2.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-amber-200 text-xs font-semibold">Aplicar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Sliders de Escurecimento, Desfoque e Partículas -->
+      <div class="space-y-3 bg-[#0d0b09] border border-stone-800 rounded-xl p-3.5">
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-stone-300">Escurecimento sobre a imagem (contraste de leitura)</span>
+            <span id="bg-overlay-val" class="font-mono text-amber-300">55%</span>
+          </div>
+          <input id="bg-overlay-slider" type="range" min="15" max="92" value="55" oninput="updateBgLiveControls()" class="w-full accent-amber-500 cursor-pointer" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-stone-300">Desfoque da imagem de fundo (Blur)</span>
+            <span id="bg-blur-val" class="font-mono text-amber-300">0 px</span>
+          </div>
+          <input id="bg-blur-slider" type="range" min="0" max="18" value="0" oninput="updateBgLiveControls()" class="w-full accent-amber-500 cursor-pointer" />
+        </div>
+
+        <label class="flex items-center justify-between pt-1 cursor-pointer">
+          <span class="text-xs text-stone-300">Exibir partículas animadas flutuando</span>
+          <input id="bg-particles-toggle" type="checkbox" checked onchange="updateBgLiveControls()" class="w-4 h-4 accent-amber-500 rounded" />
+        </label>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <button type="button" onclick="resetCurrentBgTarget()" class="px-3.5 py-2 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 border border-rose-500/30 text-xs transition">
+          Restaurar Padrão desta Seleção
+        </button>
+        <button type="button" onclick="closeBackgroundModal()" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-display font-bold text-xs tracking-wider uppercase transition">
+          Concluir
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== GAVETA DE ANOTAÇÕES RÁPIDAS ==================== -->
   <div id="notes-drawer" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="gold-panel rounded-xl max-w-lg w-full p-6 space-y-4">
@@ -809,7 +958,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL DE PERFIL DE USUÁRIO & SINCRONIZAÇÃO MULTI-USUÁRIO ==================== -->
+  <!-- ==================== MODAL DE PERFIL DE USUÁRIO & SINCRONIZAÇÃO ==================== -->
   <div id="profile-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="gold-panel rounded-2xl max-w-lg w-full p-6 space-y-5 my-auto">
       <div class="flex items-center justify-between border-b border-amber-500/20 pb-3">
@@ -817,7 +966,6 @@
         <button onclick="closeProfileModal()" class="text-stone-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
-      <!-- 1. Identificação do Perfil Atual -->
       <div class="space-y-3 bg-[#0d0b09] border border-stone-800 rounded-xl p-4">
         <h4 class="text-xs font-display uppercase tracking-wider text-amber-200">1. Seu Perfil neste Dispositivo</h4>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -841,7 +989,6 @@
         </button>
       </div>
 
-      <!-- 2. Conexão na Nuvem (PC + Celular + Outras Pessoas) -->
       <div class="space-y-3 bg-[#0d0b09] border border-amber-500/25 rounded-xl p-4">
         <div class="flex items-center justify-between">
           <h4 class="text-xs font-display uppercase tracking-wider text-emerald-300">2. Sincronização Online (PC, Celular & Convidados)</h4>
@@ -894,6 +1041,219 @@
   </div>
 
   <script>
+    // ==================== MOTOR DE PLANO DE FUNDO PERSONALIZÁVEL ====================
+    const BG_SETTINGS_KEY = 'central_pessoal_bg_v1';
+    const defaultBgEntry = {
+      type: 'default',
+      value: '',
+      overlay: 55,
+      blur: 0,
+      particles: true
+    };
+
+    let bgSettings = JSON.parse(localStorage.getItem(BG_SETTINGS_KEY)) || {
+      global: { ...defaultBgEntry },
+      perTab: {}
+    };
+
+    let activeTabName = 'diario';
+    let currentBgObjectUrl = null;
+
+    function saveBgSettings() {
+      localStorage.setItem(BG_SETTINGS_KEY, JSON.stringify(bgSettings));
+    }
+
+    function openWallpaperDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open('OrganizadorWallpapersDB', 1);
+        req.onupgradeneeded = e => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('wallpapers')) {
+            db.createObjectStore('wallpapers', { keyPath: 'target' });
+          }
+        };
+        req.onsuccess = e => resolve(e.target.result);
+        req.onerror = e => reject(e.target.error);
+      });
+    }
+
+    async function saveWallpaperBlob(target, blob) {
+      const db = await openWallpaperDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('wallpapers', 'readwrite');
+        tx.objectStore('wallpapers').put({ target, blob });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject();
+      });
+    }
+
+    async function getWallpaperBlob(target) {
+      try {
+        const db = await openWallpaperDB();
+        return new Promise((resolve) => {
+          const req = db.transaction('wallpapers', 'readonly').objectStore('wallpapers').get(target);
+          req.onsuccess = () => resolve(req.result?.blob || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch {
+        return null;
+      }
+    }
+
+    async function deleteWallpaperBlob(target) {
+      try {
+        const db = await openWallpaperDB();
+        const tx = db.transaction('wallpapers', 'readwrite');
+        tx.objectStore('wallpapers').delete(target);
+      } catch {}
+    }
+
+    async function applyEffectiveBackground() {
+      const layer = document.getElementById('custom-bg-layer');
+      const overlay = document.getElementById('custom-bg-overlay');
+      const canvas = document.getElementById('ambient-canvas');
+      if (!layer || !overlay) return;
+
+      const tabCfg = bgSettings.perTab && bgSettings.perTab[activeTabName];
+      const effectiveTarget = (tabCfg && tabCfg.type !== 'inherit') ? activeTabName : 'global';
+      const cfg = effectiveTarget === 'global' ? (bgSettings.global || defaultBgEntry) : tabCfg;
+
+      if (currentBgObjectUrl) {
+        URL.revokeObjectURL(currentBgObjectUrl);
+        currentBgObjectUrl = null;
+      }
+
+      layer.className = 'fixed inset-0 pointer-events-none z-0 bg-cover bg-center bg-no-repeat transition-all duration-500';
+      layer.style.backgroundImage = '';
+      layer.style.filter = cfg.blur > 0 ? `blur(${cfg.blur}px) scale(1.04)` : 'none';
+
+      if (cfg.type === 'preset' && cfg.value && cfg.value !== 'default') {
+        layer.classList.add(cfg.value);
+      } else if (cfg.type === 'url' && cfg.value) {
+        layer.style.backgroundImage = `url("${cfg.value.replace(/"/g, '%22')}")`;
+      } else if (cfg.type === 'upload') {
+        const blob = await getWallpaperBlob(effectiveTarget);
+        if (blob) {
+          currentBgObjectUrl = URL.createObjectURL(blob);
+          layer.style.backgroundImage = `url("${currentBgObjectUrl}")`;
+        }
+      }
+
+      const alpha = (cfg.type === 'default' && (!cfg.value || cfg.value === 'default'))
+        ? 0.25
+        : Math.min(0.95, Math.max(0.1, (cfg.overlay ?? 55) / 100));
+      overlay.style.backgroundColor = `rgba(10, 9, 8, ${alpha})`;
+
+      if (canvas) {
+        canvas.style.display = cfg.particles === false ? 'none' : 'block';
+      }
+    }
+
+    function openBackgroundModal() {
+      document.getElementById('bg-target-select').value = 'global';
+      loadBgControlsForTarget();
+      document.getElementById('bg-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeBackgroundModal() {
+      document.getElementById('bg-modal').classList.add('hidden');
+    }
+
+    function getTargetConfig(target) {
+      if (target === 'global') return bgSettings.global || { ...defaultBgEntry };
+      return (bgSettings.perTab && bgSettings.perTab[target]) || { ...(bgSettings.global || defaultBgEntry) };
+    }
+
+    function setTargetConfig(target, newCfg) {
+      if (target === 'global') {
+        bgSettings.global = newCfg;
+      } else {
+        bgSettings.perTab = bgSettings.perTab || {};
+        bgSettings.perTab[target] = newCfg;
+      }
+      saveBgSettings();
+      applyEffectiveBackground();
+    }
+
+    function loadBgControlsForTarget() {
+      const target = document.getElementById('bg-target-select').value;
+      const cfg = getTargetConfig(target);
+      document.getElementById('bg-url-input').value = cfg.type === 'url' ? cfg.value : '';
+      document.getElementById('bg-overlay-slider').value = cfg.overlay ?? 55;
+      document.getElementById('bg-overlay-val').textContent = `${cfg.overlay ?? 55}%`;
+      document.getElementById('bg-blur-slider').value = cfg.blur ?? 0;
+      document.getElementById('bg-blur-val').textContent = `${cfg.blur ?? 0} px`;
+      document.getElementById('bg-particles-toggle').checked = cfg.particles !== false;
+
+      if (target !== 'global') {
+        const btn = document.querySelector(`.nav-btn[data-tab="${target}"]`);
+        if (btn) btn.click();
+      }
+    }
+
+    function applyPresetBg(presetClass) {
+      const target = document.getElementById('bg-target-select').value;
+      const prev = getTargetConfig(target);
+      setTargetConfig(target, {
+        ...prev,
+        type: presetClass === 'default' ? 'default' : 'preset',
+        value: presetClass
+      });
+    }
+
+    async function handleBgFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const target = document.getElementById('bg-target-select').value;
+      await saveWallpaperBlob(target, file);
+      const prev = getTargetConfig(target);
+      setTargetConfig(target, {
+        ...prev,
+        type: 'upload',
+        value: file.name
+      });
+      e.target.value = '';
+    }
+
+    function applyBgUrl() {
+      const url = document.getElementById('bg-url-input').value.trim();
+      if (!url) return;
+      const target = document.getElementById('bg-target-select').value;
+      const prev = getTargetConfig(target);
+      setTargetConfig(target, {
+        ...prev,
+        type: 'url',
+        value: url
+      });
+    }
+
+    function updateBgLiveControls() {
+      const target = document.getElementById('bg-target-select').value;
+      const overlay = parseInt(document.getElementById('bg-overlay-slider').value, 10);
+      const blur = parseInt(document.getElementById('bg-blur-slider').value, 10);
+      const particles = document.getElementById('bg-particles-toggle').checked;
+
+      document.getElementById('bg-overlay-val').textContent = `${overlay}%`;
+      document.getElementById('bg-blur-val').textContent = `${blur} px`;
+
+      const prev = getTargetConfig(target);
+      setTargetConfig(target, { ...prev, overlay, blur, particles });
+    }
+
+    async function resetCurrentBgTarget() {
+      const target = document.getElementById('bg-target-select').value;
+      await deleteWallpaperBlob(target);
+      if (target === 'global') {
+        bgSettings.global = { ...defaultBgEntry };
+      } else if (bgSettings.perTab) {
+        delete bgSettings.perTab[target];
+      }
+      saveBgSettings();
+      loadBgControlsForTarget();
+      applyEffectiveBackground();
+    }
+
     // ==================== DICIONÁRIO NUTRICIONAL & RECEITAS FIT ====================
     const FOOD_KCAL_DB = [
       { keys: ['frango', 'peito de frango'], kcal100: 159, unitGrams: 100 },
@@ -1025,7 +1385,6 @@
       roomId: 'central-athyla'
     };
 
-    // Verifica se abriu por Link de Convite (?db=...&sala=...)
     (function checkInviteParams() {
       const params = new URLSearchParams(window.location.search);
       const dbParam = params.get('db');
@@ -1033,7 +1392,6 @@
       if (dbParam && salaParam) {
         cloudConfig = { dbUrl: dbParam.replace(/\/+$/, ''), roomId: salaParam.trim() };
         localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudConfig));
-        // Limpa parâmetros da barra de endereços
         window.history.replaceState({}, document.title, window.location.pathname);
         if (!localStorage.getItem(PROFILE_KEY)) {
           const guestName = prompt('Você entrou em um painel compartilhado! Qual é o seu nome para identificar suas edições?', 'Convidado');
@@ -1150,7 +1508,7 @@
       }
     }
 
-    // ==================== MOTOR DE SINCRONIZAÇÃO NA NUVEM (FIREBASE REST + SSE) ====================
+    // ==================== SINCRONIZAÇÃO NA NUVEM ====================
     function getCloudEndpoint() {
       const base = (cloudConfig.dbUrl || '').trim().replace(/\/+$/, '');
       const room = (cloudConfig.roomId || 'default').trim().replace(/[^a-zA-Z0-9_-]/g, '-');
@@ -1174,20 +1532,12 @@
     }
 
     function startCloudListener() {
-      if (cloudEventSource) {
-        cloudEventSource.close();
-        cloudEventSource = null;
-      }
-      if (!cloudConfig.dbUrl || !cloudConfig.roomId) {
-        setSyncVisual('local');
-        return;
-      }
+      if (cloudEventSource) { cloudEventSource.close(); cloudEventSource = null; }
+      if (!cloudConfig.dbUrl || !cloudConfig.roomId) { setSyncVisual('local'); return; }
 
       setSyncVisual('syncing');
       try {
-        const url = getCloudEndpoint();
-        cloudEventSource = new EventSource(url);
-
+        cloudEventSource = new EventSource(getCloudEndpoint());
         cloudEventSource.addEventListener('put', (e) => {
           try {
             const payload = JSON.parse(e.data);
@@ -1215,21 +1565,13 @@
               renderAll();
               isApplyingRemoteUpdate = false;
             } else if (payload && payload.data === null) {
-              // Sala nova vazia na nuvem: envia dados locais iniciais
               pushStateToCloud();
             }
             setSyncVisual('online');
-          } catch (err) {
-            isApplyingRemoteUpdate = false;
-          }
+          } catch (err) { isApplyingRemoteUpdate = false; }
         });
-
-        cloudEventSource.onerror = () => {
-          setSyncVisual('error');
-        };
-      } catch (err) {
-        setSyncVisual('error');
-      }
+        cloudEventSource.onerror = () => setSyncVisual('error');
+      } catch (err) { setSyncVisual('error'); }
     }
 
     function setSyncVisual(status) {
@@ -1281,9 +1623,7 @@
       lucide.createIcons();
     }
 
-    function closeProfileModal() {
-      document.getElementById('profile-modal').classList.add('hidden');
-    }
+    function closeProfileModal() { document.getElementById('profile-modal').classList.add('hidden'); }
 
     function saveLocalProfile() {
       const name = document.getElementById('prof-name').value.trim();
@@ -1320,10 +1660,7 @@
     function copyInviteLink() {
       const dbUrl = document.getElementById('cloud-db-url').value.trim().replace(/\/+$/, '');
       const roomId = document.getElementById('cloud-room-id').value.trim() || 'central-athyla';
-      if (!dbUrl) {
-        alert('Conecte primeiro a URL do Firebase para gerar um link compartilhável.');
-        return;
-      }
+      if (!dbUrl) { alert('Conecte primeiro a URL do Firebase para gerar um link compartilhável.'); return; }
       const baseUrl = window.location.origin + window.location.pathname;
       const invite = `${baseUrl}?db=${encodeURIComponent(dbUrl)}&sala=${encodeURIComponent(roomId)}`;
       navigator.clipboard.writeText(invite).then(() => {
@@ -1334,11 +1671,7 @@
     // ==================== UTILITÁRIOS GERAIS ====================
     function escapeHtml(text) {
       if (!text) return '';
-      return String(text)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function formatBRL(val) {
@@ -1393,9 +1726,11 @@
         }
 
         const target = btn.dataset.tab;
+        activeTabName = target;
         document.querySelectorAll('.tab-content').forEach(sec => sec.classList.remove('active'));
         document.getElementById(`tab-${target}`).classList.add('active');
 
+        applyEffectiveBackground();
         if (target === 'financeiro') renderChart();
         if (target === 'estudos') renderPDFs();
         if (target === 'receitas') renderShoppingList();
@@ -1487,9 +1822,7 @@
       lucide.createIcons();
     }
 
-    function closeEditModal() {
-      document.getElementById('edit-modal').classList.add('hidden');
-    }
+    function closeEditModal() { document.getElementById('edit-modal').classList.add('hidden'); }
 
     // ==================== 1. TAREFAS DIÁRIAS ====================
     function addDailyTask(e) {
@@ -1501,14 +1834,8 @@
       if (!title) return;
 
       state.dailyTasks.push({
-        id: Date.now(),
-        title,
-        period,
-        time,
-        description,
-        done: false,
-        author: localProfile.name,
-        subtasks: []
+        id: Date.now(), title, period, time, description,
+        done: false, author: localProfile.name, subtasks: []
       });
       e.target.reset();
       saveState();
@@ -1517,10 +1844,7 @@
 
     function toggleDaily(id) {
       const t = state.dailyTasks.find(x => x.id === id);
-      if (!t) return;
-      t.done = !t.done;
-      saveState();
-      renderDaily();
+      if (t) { t.done = !t.done; saveState(); renderDaily(); }
     }
 
     function addDailySubtask(e, taskId) {
@@ -1532,8 +1856,7 @@
       if (t) {
         t.subtasks = t.subtasks || [];
         t.subtasks.push({ id: Date.now(), text, done: false });
-        saveState();
-        renderDaily();
+        saveState(); renderDaily();
       }
     }
 
@@ -1541,19 +1864,14 @@
       const t = state.dailyTasks.find(x => x.id === taskId);
       if (!t || !t.subtasks) return;
       const sub = t.subtasks.find(s => s.id === subId);
-      if (sub) {
-        sub.done = !sub.done;
-        saveState();
-        renderDaily();
-      }
+      if (sub) { sub.done = !sub.done; saveState(); renderDaily(); }
     }
 
     function deleteDailySubtask(taskId, subId) {
       const t = state.dailyTasks.find(x => x.id === taskId);
       if (!t || !t.subtasks) return;
       t.subtasks = t.subtasks.filter(s => s.id !== subId);
-      saveState();
-      renderDaily();
+      saveState(); renderDaily();
     }
 
     function openEditDaily(id) {
@@ -1596,24 +1914,14 @@
       t.period = document.getElementById('ed-d-period').value;
       t.time = document.getElementById('ed-d-time').value;
       t.description = document.getElementById('ed-d-desc').value.trim();
-      saveState();
-      renderDaily();
-      closeEditModal();
+      saveState(); renderDaily(); closeEditModal();
     }
 
-    function deleteDaily(id) {
-      state.dailyTasks = state.dailyTasks.filter(x => x.id !== id);
-      saveState();
-      renderDaily();
-    }
+    function deleteDaily(id) { state.dailyTasks = state.dailyTasks.filter(x => x.id !== id); saveState(); renderDaily(); }
 
     function resetDailyTasks() {
-      state.dailyTasks.forEach(t => {
-        t.done = false;
-        if (t.subtasks) t.subtasks.forEach(s => s.done = false);
-      });
-      saveState();
-      renderDaily();
+      state.dailyTasks.forEach(t => { t.done = false; if (t.subtasks) t.subtasks.forEach(s => s.done = false); });
+      saveState(); renderDaily();
     }
 
     function renderDaily() {
@@ -1652,7 +1960,6 @@
               </div>
             </div>
 
-            <!-- Subtarefas -->
             <div class="pl-7 space-y-2 border-t border-stone-800/80 pt-2.5">
               ${subs.length ? `
                 <div class="flex items-center gap-2 text-[11px] text-stone-400">
@@ -1697,21 +2004,14 @@
         priority: document.getElementById('pen-priority').value,
         cost: parseFloat(document.getElementById('pen-cost').value) || 0,
         details: document.getElementById('pen-details').value.trim(),
-        done: false,
-        author: localProfile.name,
-        subtasks: []
+        done: false, author: localProfile.name, subtasks: []
       });
-      e.target.reset();
-      saveState();
-      renderPending();
+      e.target.reset(); saveState(); renderPending();
     }
 
     function togglePending(id) {
       const p = state.pending.find(x => x.id === id);
-      if (!p) return;
-      p.done = !p.done;
-      saveState();
-      renderPending();
+      if (p) { p.done = !p.done; saveState(); renderPending(); }
     }
 
     function addPendingSubtask(e, penId) {
@@ -1723,8 +2023,7 @@
       if (p) {
         p.subtasks = p.subtasks || [];
         p.subtasks.push({ id: Date.now(), text, done: false });
-        saveState();
-        renderPending();
+        saveState(); renderPending();
       }
     }
 
@@ -1732,19 +2031,14 @@
       const p = state.pending.find(x => x.id === penId);
       if (!p || !p.subtasks) return;
       const sub = p.subtasks.find(s => s.id === subId);
-      if (sub) {
-        sub.done = !sub.done;
-        saveState();
-        renderPending();
-      }
+      if (sub) { sub.done = !sub.done; saveState(); renderPending(); }
     }
 
     function deletePendingSubtask(penId, subId) {
       const p = state.pending.find(x => x.id === penId);
       if (!p || !p.subtasks) return;
       p.subtasks = p.subtasks.filter(s => s.id !== subId);
-      saveState();
-      renderPending();
+      saveState(); renderPending();
     }
 
     function openEditPending(id) {
@@ -1786,25 +2080,15 @@
       p.priority = document.getElementById('ed-p-prio').value;
       p.cost = parseFloat(document.getElementById('ed-p-cost').value) || 0;
       p.details = document.getElementById('ed-p-details').value.trim();
-      saveState();
-      renderPending();
-      closeEditModal();
+      saveState(); renderPending(); closeEditModal();
     }
 
-    function deletePending(id) {
-      state.pending = state.pending.filter(x => x.id !== id);
-      saveState();
-      renderPending();
-    }
+    function deletePending(id) { state.pending = state.pending.filter(x => x.id !== id); saveState(); renderPending(); }
 
     function renderPending() {
       const container = document.getElementById('pending-list');
       const filter = document.getElementById('pending-filter')?.value || 'all';
-      const filtered = state.pending.filter(p => {
-        if (filter === 'open') return !p.done;
-        if (filter === 'done') return p.done;
-        return true;
-      });
+      const filtered = state.pending.filter(p => filter === 'open' ? !p.done : (filter === 'done' ? p.done : true));
 
       if (!filtered.length) {
         container.innerHTML = `<div class="col-span-full gold-panel rounded-xl p-8 text-center font-serif italic text-stone-500">Nenhuma atividade encontrada neste filtro.</div>`;
@@ -1844,7 +2128,6 @@
               </div>
             </div>
 
-            <!-- Subtarefas -->
             <div class="pl-7 space-y-2 border-t border-stone-800/80 pt-2.5">
               ${subs.length ? `
                 <div class="flex items-center gap-2 text-[11px] text-stone-400">
@@ -1891,9 +2174,7 @@
         time: document.getElementById('doc-time').value,
         notes: document.getElementById('doc-notes').value.trim()
       });
-      e.target.reset();
-      saveState();
-      renderHealth();
+      e.target.reset(); saveState(); renderHealth();
     }
     function deleteDoctor(id) { state.doctors = state.doctors.filter(x => x.id !== id); saveState(); renderHealth(); }
 
@@ -1907,14 +2188,9 @@
         freq: document.getElementById('med-freq').value.trim(),
         taken: false
       });
-      e.target.reset();
-      saveState();
-      renderHealth();
+      e.target.reset(); saveState(); renderHealth();
     }
-    function toggleMed(id) {
-      const m = state.meds.find(x => x.id === id);
-      if (m) { m.taken = !m.taken; saveState(); renderHealth(); }
-    }
+    function toggleMed(id) { const m = state.meds.find(x => x.id === id); if (m) { m.taken = !m.taken; saveState(); renderHealth(); } }
     function resetMeds() { state.meds.forEach(m => m.taken = false); saveState(); renderHealth(); }
     function deleteMed(id) { state.meds = state.meds.filter(x => x.id !== id); saveState(); renderHealth(); }
 
@@ -1927,14 +2203,9 @@
         details: document.getElementById('wrk-details').value.trim(),
         done: false
       });
-      e.target.reset();
-      saveState();
-      renderHealth();
+      e.target.reset(); saveState(); renderHealth();
     }
-    function toggleWorkout(id) {
-      const w = state.workouts.find(x => x.id === id);
-      if (w) { w.done = !w.done; saveState(); renderHealth(); }
-    }
+    function toggleWorkout(id) { const w = state.workouts.find(x => x.id === id); if (w) { w.done = !w.done; saveState(); renderHealth(); } }
     function resetWorkouts() { state.workouts.forEach(w => w.done = false); saveState(); renderHealth(); }
     function deleteWorkout(id) { state.workouts = state.workouts.filter(x => x.id !== id); saveState(); renderHealth(); }
 
@@ -1996,18 +2267,12 @@
         status: document.getElementById('lez-status').value,
         desc: document.getElementById('lez-desc').value.trim()
       });
-      e.target.reset();
-      saveState();
-      renderLeisure();
+      e.target.reset(); saveState(); renderLeisure();
     }
     function cycleLeisureStatus(id) {
       const order = ['Quero fazer', 'Em andamento', 'Concluído'];
       const item = state.leisure.find(x => x.id === id);
-      if (item) {
-        item.status = order[(order.indexOf(item.status) + 1) % order.length];
-        saveState();
-        renderLeisure();
-      }
+      if (item) { item.status = order[(order.indexOf(item.status) + 1) % order.length]; saveState(); renderLeisure(); }
     }
     function deleteLeisure(id) { state.leisure = state.leisure.filter(x => x.id !== id); saveState(); renderLeisure(); }
 
@@ -2754,6 +3019,7 @@
     });
     setDefaultDates();
     renderAll();
+    applyEffectiveBackground();
     initAmbientParticles();
     startCloudListener();
   </script>
